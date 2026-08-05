@@ -208,3 +208,11 @@ and say why. A "harden" request splits by intent: hardening against attackers la
 robustness/refactor hardening of backend code goes to `build-me`. Feature work uncovered by the
 audit goes to `build-me`; a functional (non-security) bug found along the way routes to `fix-me`; UI
 concerns go to `design-me` / `redesign-me`.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Findings that outlive the run file into BACKLOG.md**: accepted-risk items go to `## Decided`
+  (with the human's decision and date — so they are never re-raised as new findings), unfixed
+  Medium/Low items to `## Next` as `agent-derived`. The findings table itself stays in the report.
+- **Re-audit reads `## Decided` first** — a risk the human explicitly accepted is verified still
+  scoped as accepted, not re-reported as a discovery.

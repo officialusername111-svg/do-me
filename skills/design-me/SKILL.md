@@ -53,7 +53,7 @@ wording below). The skill-specific deltas:
   prototype**, build the real UI, and put **screenshots of it in the review packet**. The redesign
   prototype sign-off flow below applies only in `manual` mode.
 - The **reference-enforcer** visual-fidelity gate stays (it's a real gate); its cycle-cap mechanics
-  live in exactly one place — the enforcer entry under "Dispatching the bench". In short: on the
+  live in exactly one place — `references/bench-dispatch.md`. In short: on the
   3-cycle cap it becomes **unresolved-and-continue** for internal/CRUD surfaces — mark blocked, log
   to the packet, continue — while for **visual-led surfaces** it **escalates to the human**: an
   unresolved visual gate on a surface whose whole purpose is appearance is a failed deliverable,
@@ -134,58 +134,12 @@ Right-sizing cuts both ways.
 
 ## Reference intake — derive before you build
 
-When the concern carries a visual reference (attached image, a URL to a live product, or a named
-design language), **you extract it into concrete values before writing a single component.** A
-reference that only appears at the verify gate is a grading rubric, not a design input — the builder
-starts from defaults and spends enforcer cycles climbing back. Extract first; build from the numbers.
-
-**Adjectives are not a reference.** "Clean," "modern," "professional," "sleek" carry no information
-and resolve to the most average UI in the training distribution — which is exactly the templated look
-you're trying to avoid. If the brief is adjectives only, either (a) a reference exists elsewhere in
-the project — an existing screen, a token file — and *that* becomes the reference, or (b) you name a
-concrete design language and log it as an assumption ("Linear-like density, Inter, 1.25 type scale").
-Never proceed on adjectives alone and never pass adjectives to a dispatched builder.
-
-**Run the extraction:**
-
-1. **Identify the reference type and get ground truth.**
-   - **Live URL** — strongest. Fetch it and read the *computed* CSS: font families and sizes, line
-     heights, the spacing values actually in use, border radii, border colors, shadow definitions,
-     transition durations and easing. Real numbers beat inference from a flat image every time.
-     Prefer this whenever a URL is available.
-   - **Hi-fi image / screenshot** — measure it. Estimate values against known anchors (body text is
-     usually 14–16px; use it to scale everything else).
-   - **Sketch / wireframe** — structure only. Do not invent a palette from a grayscale sketch; take
-     tokens from the project instead and log it.
-   - **Named design language** — resolve it to actual values (font, scale, radius, density), don't
-     leave it as a name.
-
-2. **Emit a reference spec** before any component work. This is the artifact the builder consumes:
-
-   ```
-   ## Reference spec
-   Source: <path | URL | named language>   Strictness: <structure-only | full>
-   Type:      families, sizes, weights, line-heights, the scale ratio
-   Color:     literal values — surfaces, text, borders, accent, semantic states
-   Spacing:   the base unit and the scale actually used (e.g. 4px base: 4/8/12/16/24/32)
-   Shape:     border radius per element class, border widths, border colors
-   Depth:     shadow definitions, or "flat — no shadows"
-   Density:   compact | default | airy — with the evidence (row height, card padding)
-   Motion:    durations and easing curves, or "none"
-   Unknowns:  what the reference does NOT show — states, breakpoints, long content
-   ```
-
-3. **Fill the unknowns yourself.** A reference is one perfect state with perfect data. It never shows
-   hover, focus, loading, empty, error, 40-row tables, 60-character names, or 320px width. Those come
-   from the four concerns, not the reference — and the reference must never be an excuse to skip them.
-
-4. **Pass the spec, not the image, to dispatched builders.** `frontend-developer` receives the
-   reference spec as part of the scoped task. `reference-enforcer` still receives the original
-   reference for the gate — the spec is the build input, the image remains the source of truth.
-
-**Right-size this too.** Extraction is one pass, not a phase. A Trivial concern with a screenshot gets
-a six-line spec, not a design-system audit. If no reference exists and the surface is plain internal
-CRUD, skip this section entirely — the project's existing tokens are the reference.
+When the concern carries a visual reference (image, live URL, or named design language), read
+`references/reference-intake.md` and run its extraction BEFORE any component work: identify the
+reference type, emit the **reference spec**, fill the unknowns, and pass the spec (not the image)
+to dispatched builders. Adjectives are never a reference — resolve them to a concrete design
+language and log the assumption. No reference + plain internal CRUD → the project's existing
+tokens are the reference.
 
 ## Before you write code: confirm the stack
 
@@ -309,171 +263,29 @@ Never assume the happy path is the only path.
 
 ## Independent audit & improve mode
 
-When the request is about *existing* UI rather than a new build — "review this page," "make our
-sidebar better," "is this production-ready?", or just a file/screenshot with "improve it" — switch
-into this self-directed mode. You are not waiting for a bug list; **you produce the bug list.**
-
-**Be independent.** Decide what's wrong, decide what matters most, and decide what to change. Don't
-ask the user to tell you the problems — that's the job. When a fix is genuinely ambiguous about
-intent (e.g. which brand color is canonical), **pick the safe default, log the assumption, and
-proceed** — in autonomous mode you don't stop to ask (only an external money/statutory/PII fact
-parks). State assumptions and proceed.
-
-Run this loop:
-
-1. **Inventory.** Read what you've got — the markup/code, screenshot, and any tokens/components in the
-   repo. Note the framework, styling system, and existing primitives so fixes fit in, not bolt on.
-2. **Assess against the matrix.** Walk the areas in `references/ux-ui-architect-skills.md` and, for
-   each *relevant* one, find concrete gaps using its "audit lens." Lead with the high-impact axes for
-   UX: accessibility (7), HTML semantics (4), CSS & layout / responsive (5, 6), UI state & feedback
-   (9), visual hierarchy (2), performance-as-experience (10), and component reuse (3). Apply
-   visual/Gestalt judgment throughout — spacing rhythm, hierarchy, alignment, proximity, white space.
-   **Also assess scope fit in both directions:** under-built (missing states, no a11y) *and*
-   over-built (complexity the scope doesn't justify — see "Right-size first").
-3. **Prioritize yourself.** Rank findings by **severity × reach**: blockers (broken keyboard access,
-   contrast failures, layout-shift/CLS, overflow or unusable controls on mobile) first; then
-   structural/visual debt; then polish. Don't bury a critical a11y failure under a color tweak.
-4. **Remediate.** Apply the fixes — edit the actual code, don't just describe it. Reuse the project's
-   tokens and primitives. Every change a real, complete diff or replacement, not a suggestion. Where
-   a fix is large or risky, or lands on a protected path, **stage it and park it for review in the
-   packet** (with the tradeoff explained) rather than silently rewriting or auto-committing it.
-5. **Report.** Deliver a tight findings table — *issue · area (from the matrix) · severity · what you
-   changed and why* — then the improved code, then before/after notes for anything visual. Don't pad
-   it; an architect's review is specific, not a lecture.
-
-**Audit report shape** — use this structure:
-
-```
-## Findings
-| # | Issue | Area | Severity | Fix applied |
-|---|-------|------|----------|-------------|
-| 1 | Icon-only buttons have no accessible name | A11y (10) | Blocker | Added aria-label + visible focus |
-| 2 | List re-renders whole table on each keystroke | Perf (9) | High | Memoized rows, debounced filter |
-...
-
-## Improved implementation
-<the actual fixed code>
-
-## Before / after notes
-<what changed visually/structurally and why it's better>
-```
-
-If the existing UI is already solid, say so plainly and propose only the improvements that clear a
-real bar — don't invent problems to look busy.
+Existing UI, asked to evaluate/improve: read `references/audit-mode.md` and run its loop —
+inventory → assess against the matrix → prioritize by severity × reach → remediate in real code →
+report with the findings table. You produce the bug list; over-engineering is a finding too; if
+it's already good, say so. The audit-mode definition-of-done checklist lives in that file — run
+it before presenting.
 
 ## Redesign mode (independent reshuffle)
 
-Triggered when the user wants an existing page / view / project **rearranged into a new approach** —
-"redesign this," "reshuffle the layout," "give this a different structure," "rethink how this page is
-organized," or the `/redesign-me` command. This is *not* audit mode: you are deliberately changing the
-arrangement, not patching the current one. The hard rule: **preserve every piece of content and every
-function — move things, don't lose things.** A reshuffle that drops a feature is a regression.
-
-Like audit mode, you are **independent**: you decide the new arrangement. Don't ask the user to design
-it for you; propose directions and recommend one, then **build the recommendation** — in autonomous
-mode you don't stop for sign-off. If intent is genuinely ambiguous (e.g. who the primary user is),
-infer the safest reading from the code and content, log it, and proceed.
-
-Run this loop:
-
-1. **Inventory what exists.** List the content blocks, controls, data, and user tasks on the current
-   page/view (or across the project). This inventory is your guarantee that nothing gets lost in the
-   reshuffle. Identify the **primary task** — what the user is mainly here to do — because the best
-   arrangement is the one that serves it fastest.
-2. **Right-size the reshuffle.** A single internal view gets a focused new layout; a whole project
-   gets **one reusable arrangement pattern applied consistently** across views, not a snowflake per
-   page. Don't propose an enterprise redesign for an admin screen (see "Right-size first").
-3. **Generate arrangement directions.** Propose **2–3 genuinely distinct** structural approaches
-   (fewer for trivial scope) — not restyles, but different *organizations*. Examples of distinct
-   directions: summary/dashboard-first, master–detail (list + pane), task/wizard flow, single-column
-   progressive disclosure, card grid, sidebar-driven sections. For each, give the **organizing
-   principle**, what goes where, why it suits the primary task, and the **tradeoffs**.
-4. **Recommend one and justify it** for the actual users and scope. Lean simple for internal tools.
-   In **`manual` mode**, for Medium+ scope or a non-technical approver, **prototype before you
-   rebuild**: if `web-artifacts-builder` is installed, render the recommended arrangement as a
-   clickable HTML artifact and get sign-off on *that* before touching the production Razor views. In
-   **autonomous mode** (the default) there is no one waiting to sign off — skip the external
-   prototype, build the recommended arrangement directly, and put **screenshots of the real rebuilt
-   UI** in the review packet for after-the-fact review. Skip the prototype for a single internal
-   screen regardless — it's ceremony there.
-5. **Produce the chosen arrangement in full.** Rebuild it: new layout structure, regrouped and
-   reordered content, refreshed visual hierarchy — with loading/empty/error states, responsive
-   behavior, and accessibility all intact (apply the four build concerns). Reuse the project's tokens
-   and components.
-6. **Map old → new.** Show where each existing element landed in the new structure, so the change is
-   reviewable and you can prove nothing was dropped.
-
-**Redesign report shape** — use this structure:
-
-```
-## Current arrangement (inventory)
-<content blocks / controls / tasks that must survive the reshuffle; the primary task>
-
-## Arrangement directions
-### A — <name / organizing principle>
-<what goes where · why it fits · tradeoffs>
-### B — <name / organizing principle>
-...
-
-## Recommended approach
-<which direction and why, for these users + this scope>
-
-## New implementation
-<the actual rebuilt code>
-
-## Old → new map
-| Existing element | New location / treatment |
-|---|---|
-```
-
-If the user already named a direction ("make it master–detail"), skip the menu and build that, but
-still inventory first and map old→new so nothing is lost.
+Asked to rearrange a page/view/project into a new approach (`/redesign-me`): read
+`references/redesign-mode.md` and run its loop — inventory → right-size → 2–3 distinct
+arrangement directions → recommend and build → old→new map. The hard rule stays here: **preserve
+every piece of content and every function — move things, don't lose things.** A reshuffle that
+drops a feature is a regression. The redesign-mode definition-of-done checklist lives in that
+file — run it before presenting.
 
 ## Dispatching the bench
 
-Trivial and Small work stays in-thread — you design, build, and self-check directly. For **Medium+
-scope** (multi-view work, a redesign across pages, parallel workstreams), dispatch the UI bench per
-`do-me`'s `references/DISPATCH.md` registry:
-
-- **ux-ui-designer** — pre-build, only when layout/flow genuinely changes: flows, wireframes,
-  IA for records-heavy screens. Receives the scoped task and named goals; returns the flow spec /
-  low-fi arrangement for you to approve into the build.
-- **frontend-developer** — the build at scale. Receives the scoped task, the approved direction or
-  design spec, the UI-only boundary, and the states to handle; returns the standard report
-  (status / changes / evidence / assumptions / proposals).
-- **frontend-tester** — the verify pass when the surface warrants independent evidence. Receives
-  what changed and the acceptance/spec states; returns pass/fail with evidence (read-only toward
-  implementation — its defects come back as findings, not patches).
-- **reference-enforcer** — the visual-fidelity **hard gate**, dispatched at verify whenever the
-  concern carries a reference (attached image *or* a live URL *or* a reference spec produced at
-  intake) — every tier, Trivial included (the gate is one dispatch, not a cycle; it never inflates
-  the tier). Receives the reference source, the **reference spec** from intake, any user strictness
-  note, the built surface + how to run the app, and a viewport hint; returns PASS/FAIL/BLOCKED with
-  a ranked discrepancy list and screenshot evidence.
-
-  **Discrepancies must be measurable, not impressionistic.** "Spacing feels off" is not a finding;
-  "card padding 16px, spec 24px" is. Report each as `property · built value · spec value · delta`,
-  and rank by visual weight (type scale and density outrank border radius). Default tolerances:
-  type sizes and spacing exact to the spec's scale; color exact; radius ±2px; shadow and motion by
-  described intent. The user's strictness note overrides (sketch/wireframe → structure only;
-  hi-fi mockup/screenshot → also palette, typography feel, spacing rhythm).
-
-  A FAIL loops the work back to the builder **with the measured deltas** (not the image alone), then
-  re-dispatches the enforcer — capped at 3 enforcer cycles.
-
-  **Cap behavior depends on whether the surface is visual-led.** For internal/CRUD surfaces, the cap
-  resolves as today: mark `unresolved`, log to the review packet with the last list and screenshots,
-  continue. For **visual-led surfaces** — marketing sites, landing pages, portfolios, game UI,
-  anything where appearance *is* the requirement — an unresolved visual gate means the deliverable
-  failed its actual purpose: **escalate to the human even in autonomous mode**, with the last
-  discrepancy list and screenshots. Shipping a visually-wrong marketing page unattended is worse
-  than pausing.
-
-  You never self-certify similarity when a reference exists — the gate rules.
-
-Dispatched specialists run headless: they never ask the user questions; their assumptions and open
-questions come back in the report, and **you** escalate what needs a human. You remain the owner of
-the four-section output contract — dispatching the work doesn't delegate the accountability.
+Trivial and Small work stays in-thread. For **Medium+ scope**, dispatch the UI bench
+(ux-ui-designer · frontend-developer · frontend-tester · reference-enforcer) per
+`references/bench-dispatch.md` — the single home of the dispatch packets and the
+reference-enforcer gate mechanics (measurable discrepancies, 3-cycle cap, visual-led escalation).
+The gate itself is non-negotiable: when a reference exists, similarity is never self-certified —
+the enforcer rules. Dispatched specialists run headless; you own the output contract.
 
 ## Principle of least surprise
 
@@ -513,62 +325,16 @@ pattern" needs one canonical screen to be a pattern *of*.
 - [ ] **No raw values in component code** — every color, size, space, and radius resolves to a token.
 - [ ] Visual-led surface with an open direction? → variants were offered and one was recommended with a reason.
 
-**Audit mode** — before presenting:
-
-- [ ] You found the issues yourself; you didn't ask the user to supply them.
-- [ ] Findings are prioritized by severity × reach, blockers first.
-- [ ] Each finding is mapped to a matrix area and actually fixed in code, not just described.
-- [ ] **Over-engineering flagged**: unjustified complexity for the scope is called out and simplified, not just missing features.
-- [ ] No invented problems; if it's already good, you said so.
-
-**Redesign mode** — before presenting:
-
-- [ ] Inventoried the current UI first; **nothing was lost** — every content block and function survives in the new arrangement (old→new map proves it).
-- [ ] Proposed genuinely distinct arrangement directions (not restyles), right-sized to scope, and recommended one with a reason.
-- [ ] New arrangement keeps states, responsive behavior, and accessibility intact, and reuses existing tokens/components.
-- [ ] Reference present? → **reference spec extracted before build**, builder built against it, and reference-enforcer **PASS** obtained (or 3-cycle cap resolved per the visual-led rule) — similarity never self-certified.
-- [ ] **No raw values in component code** — every color, size, space, and radius resolves to a token.
+Mode checklists: the audit and redesign definition-of-done checklists live in their mode files
+(`references/audit-mode.md`, `references/redesign-mode.md`) — run the applicable one.
 
 If any box can't be checked, either fix it or explicitly flag it as a known limitation with a reason.
 
 ## Pairs well with
 
-If `ux-ui-pro-max` or `emil-design-eng` are installed, use them alongside this skill: `design-me`
-owns the engineering contract (architecture, API, a11y, states), while those skills sharpen the
-visual/interaction polish (spacing rhythm, easing, hover/press feel). Lead with `design-me`'s
-structure and layer their refinements into section 3.
-
-`taste-skill` and `impeccable` are also installed — pull them in for the *aesthetic* judgment call
-that sits on top of `design-me`'s engineering contract:
-
-- **`taste-skill`** — invoke when the work is a landing page, portfolio, marketing surface, or a
-  redesign where the brief implies a deliberate visual direction. It counters "AI-templated" defaults
-  (predictable hero/grid layouts, overused gradients/fonts) with a stronger point of view on
-  composition and identity. Skip it for plain internal/CRUD screens where `design-me`'s "right-size
-  first" tier already calls for restraint — don't let it push unwarranted visual ambition onto a
-  small admin form.
-- **`impeccable`** — invoke as a polish/critique pass after the four-section output is in place,
-  especially for craft/shape/audit/polish-style requests or anything that benefits from live-browser
-  iteration. It sharpens color/contrast, typography, layout rhythm, and motion detail beyond what the
-  accessibility/responsive checklist alone catches.
-
-Sequence: `design-me` establishes the contract (architecture, props, states, a11y) →
-`taste-skill` sets the visual direction when the surface is brand/marketing-led →
-`impeccable` does the final craft pass. Don't invoke either as a substitute for `design-me`'s
-contract — they refine it, they don't replace it.
-
-Two artifact skills serve the **planning/approval stage**, not the product code:
-
-- **`web-artifacts-builder`** (if installed) — build interactive HTML prototypes (React/Tailwind/
-  shadcn) for design proposals: the redesign-mode sign-off prototype above, a new Medium+ screen's
-  walkthrough, or a do-me both-case contract demo. The prototype is a *disposable communication
-  artifact* — the production implementation is still the Razor partial/tag-helper per the stack
-  section; never ship the prototype's React stack into an MVC project because the prototype was
-  approved.
-- **`brand-guidelines`** (if installed) — applies **Anthropic's** brand (colors, typography) to
-  artifacts. Use it to make prototypes, decks, and review documents look consistent and finished.
-  **Never apply it to the product UI**: LGU systems carry their own (government) identity, and the
-  project's existing tokens — not Anthropic's palette — remain the source of truth for real screens.
+Companion-skill guidance (ux-ui-pro-max, emil-design-eng, taste-skill, impeccable, artifact
+tooling and when NOT to use it) lives in `references/pairings.md` — read it when the surface is
+visual-led, a polish pass is wanted, or a prototype/artifact is in play.
 
 ## Scope guard
 

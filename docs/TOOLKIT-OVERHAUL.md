@@ -393,6 +393,20 @@ wall-clock per tier recorded in packets · zero cross-session collisions · zero
 
 ---
 
+## §9b. Execution log
+
+- **2026-08-06 (run 1):** Phases 1–2 applied — DISPATCH.md §0 four subsections + intake/packet
+  edits; overhaul addenda in 13 skills. Bundle commits `579e7c8`, `1da171d`.
+- **2026-08-06 (run 2, "left-behind 1–5"):** slimming pass — design-me 591→357, loop-me
+  351→318, build-me 307→291 lines, moved verbatim into per-skill `references/` (deeper cuts
+  queued); Phase 3 seeded — DaScout full BACKLOG/HANDOFF/CLAUDE.md-rules (commits `6e57061`,
+  `12b415d`), KnightTreasure `edb6873` + DTRACKS_v2 `980d13a` starters; ATLAS skipped (folder
+  reorganized since its sessions — seed from a session anchored there); mechanical
+  enforcement — `hooks/backlog-status.sh` wired at SessionStart (warn-only: REVIEW-PENDING
+  markers cwd+1 level, BACKLOG `## Now` surface locks); V3 E2E implemented as an in-session
+  runbook + recurring BACKLOG entry (decision: no OS scheduled job — the sweep requires the
+  Supabase MCP, which only exists in a session).
+
 ## §10. Explicitly out of scope (decided elsewhere, not reopened here)
 
 - Price-column exposure posture (DaScout) — accepted as-is by owner decision 2026-08-02.

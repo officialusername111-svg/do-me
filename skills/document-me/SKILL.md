@@ -196,3 +196,10 @@ code and the intended behavior is a **finding to route** — to `fix-me` for def
 document as if it were correct. Inline code comments belong to the skill that writes the code, not
 to a separate documentation pass. And committing the doc changes belongs to `commit-me` — stage,
 report, hand off.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **BACKLOG.md and HANDOFF.md are state files, not documentation** — never rewrite, restyle, or
+  "improve" them in a docs pass; the standing queue's format is contract-fixed (§0).
+- **Doc gaps found while verifying** file into BACKLOG `## Next` as `agent-derived` instead of
+  expanding the current pass.

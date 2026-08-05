@@ -11,7 +11,7 @@
           },
           {
             "type": "command",
-            "command": "bash -c '[ -f REVIEW-PENDING.md ] && echo \"WARNING: REVIEW-PENDING.md exists in this repo — a prior autonomous run awaits human review. Do not start a new autonomous run until it is acknowledged (DISPATCH.md §0).\" || true'"
+            "command": "bash \"$HOME/.claude/hooks/backlog-status.sh\""
           }
         ]
       }

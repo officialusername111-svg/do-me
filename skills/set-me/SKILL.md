@@ -210,3 +210,13 @@ enable/disable marketplace plugins (superpowers, claude-mem, etc. are listed in 
 as recommended pairings the user installs themselves), and never commits or pushes. If the bundle
 and the installed copy have *diverged in both directions*, don't guess a merge — show both diffs
 and let the user pick per file.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Sync includes the overhaul surfaces**: every skill's `## Overhaul addenda` section, each
+  skill's `references/` folder (slimmed-out details live there), `docs/TOOLKIT-OVERHAUL.md`, and
+  DISPATCH.md §0's four overhaul subsections (standing queue, Decision Policy, verification
+  ladder, fan-out lane). An install missing any of these is drifted, not current.
+- **Per-repo state files are never synced**: `docs/BACKLOG.md`, `docs/HANDOFF.md`, and
+  `docs/design-notes.md` are project state, not toolkit content — the verify pass checks they
+  are absent from the bundle.
