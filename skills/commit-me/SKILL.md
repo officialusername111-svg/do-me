@@ -243,3 +243,16 @@ the push rather than publish silently. And it **does
 not write code**: if reading the diff reveals a defect, that's a Flagged finding routed to `fix-me`
 — patching mid-commit turns a hygiene pass into an unreviewed change, which is exactly what this
 skill exists to prevent.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Hygiene sweep addition — heavy binaries.** Any staged binary file over **1 MB** is flagged
+  in `Flagged` with the remedy (Git LFS, or gitignore + external asset folder) instead of being
+  committed silently. Committing it anyway needs the human's explicit word in this conversation.
+  Migrating existing heavy history to LFS is a history rewrite — never yours; note it as a
+  BACKLOG `## Next` candidate.
+- **A push always pays rung V2** of the §0 verification ladder (full unit suite) when a test
+  harness exists — run or verified-fresh before the push step, reported in `Pushed`.
+- **BACKLOG.md sync rides the run-record commit** in autonomous mode (§0 "The standing queue");
+  BACKLOG.md and HANDOFF.md are ordinary committed docs, never junk to exclude.
+- **The report's Details end with the `Where things are` block** (per tell-me).

@@ -338,3 +338,14 @@ that's `commit-me` / `ship-me`. In `manual` mode it never overrides a routed ski
 human-approval gates to keep the loop moving — the loop waits on them. In autonomous mode (the
 default) there are no mid-run human gates to override: routed skills run under §0, their plan gates
 are plan-critic reviews, and the loop waits only on work finishing, not on the human.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **LOOP-STATE.md is the within-batch journal; BACKLOG.md is the between-session queue** (§0
+  "The standing queue"). Intake seeds the queue from BACKLOG `## Next` (provenance rules apply);
+  batch end syncs back: closed items out, `unresolved` items and parked proposals into
+  `## Parked`/`## Next` with their attempt evidence linked.
+- **Fan-out may run INSIDE one queue item** when the routed skill's intake classifies it
+  `parallel` per §0's fan-out lane; the queue itself stays sequential across items —
+  **uncertainty runs serial**, and two queue items whose surfaces overlap are never live at
+  the same time (the BACKLOG `## Now` surface lock covers this).

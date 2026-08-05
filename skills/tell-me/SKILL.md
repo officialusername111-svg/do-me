@@ -91,3 +91,16 @@ worst colour of its parts.
 - Burying the one question the reader must answer in the middle of a paragraph. It goes in
   "What you need to do", as a direct question.
 - Simplifying the Details section. It is the one place precision wins.
+
+## The `Where things are` block (run packets — DISPATCH.md §0, 2026-08-06)
+
+Every autonomous-run review packet ends its Details with this fixed block, absolute paths, so
+the reader never hunts for state:
+
+```
+Where things are
+- Review marker: <abs path to REVIEW-PENDING.md>  (or: no marker — Trivial lane, this packet is the touchpoint)
+- Run record:    <abs path>
+- Backlog:       <abs path to docs/BACKLOG.md>
+- Handoff:       <abs path to docs/HANDOFF.md>
+```

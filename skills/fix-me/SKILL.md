@@ -209,3 +209,14 @@ slowness (a regression-introduced N+1, a dropped index) — general performance 
 `do-me` / `build-me`. And when a fix balloons into a rebuild, hand off the diagnosis rather than
 quietly becoming a build skill. Likewise, systematic hardening of a whole surface is `secure-me`'s
 job — fix the diagnosed instance here and hand the broader weakness over.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Verification runs on the §0 ladder**: the regression proof is V0/V1 (the new failing-then-
+  passing test plus the affected surface's specs); V2 (full unit suite) before any push; the
+  report names the rung that ran. Blast-radius regression stays targeted — never the full E2E
+  per fix.
+- **Blocking diagnosis questions are batched** (or parked `blocked-on-fact` in autonomous mode),
+  never one per turn.
+- **Close-out syncs BACKLOG.md**: a fix that reveals siblings or a broader weakness files them
+  into `## Next` (`agent-derived`) instead of expanding the run.

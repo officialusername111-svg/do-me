@@ -293,3 +293,15 @@ If a box can't be checked, fix it or flag it as a known limitation with a reason
 This skill is backend engineering. If the request is purely UI/UX, hand it to `design-me` /
 `redesign-me`. If it's a mixed FE+BE concern that needs routing and a frozen contract, that's `do-me`'s
 job — say so briefly rather than half-building both sides here.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Verification runs on the §0 ladder**: V0 (typecheck + targeted specs) every run; V1 Small+;
+  V2 (full unit suite) Medium+ and always before any push; V3 (full E2E) release/schema only.
+  The report names the rung that ran and why. Live-DB E2E is never run per-cycle here.
+- **Blocking questions are batched** — collect them and ask once at the gate (or park
+  `blocked-on-fact` in autonomous mode), never one question per turn.
+- **When do-me marks a concern `parallel`**, parts are dispatched per §0's fan-out lane:
+  per-part file + resource manifests, frozen contract, isolated worktrees, serialized
+  merge-backs, and GREEN binds to the post-merge integration rung — per-part green never
+  closes the concern.

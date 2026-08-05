@@ -574,3 +574,18 @@ Two artifact skills serve the **planning/approval stage**, not the product code:
 
 This skill is about engineering UI components. If the request is purely brand/illustration with no
 component, or backend-only, say so briefly and don't force the four-section format onto it.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Ask for end-state feedback.** Every sample-and-approve message tells the reviewer the shape
+  wanted back: numbered items; each names the element (or a named screenshot region like
+  `remove_element_1`) and states the END state, not a direction ("header 64px, fills the row" —
+  not "bigger"). Direction-only feedback gets one clarifying echo of the inferred end state,
+  then builds.
+- **Accepted visual decisions are appended to `docs/design-notes.md`** per surface, so settled
+  choices ("headers smaller", "no borders on tiles") are not re-litigated in later rounds; the
+  file is read before proposing any revision to that surface.
+- **Blocking questions are batched** at the approval gate, never dribbled one per turn.
+- **Multi-screen work marked `parallel` by do-me** follows §0's fan-out lane — per-part
+  manifests, one owner per shared stylesheet/token file (shared tokens are usually the frozen
+  contract, not a part), serialized merge-backs, post-merge integration rung.

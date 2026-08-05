@@ -194,3 +194,15 @@ This skill proves; it does not repair or build. It never fixes implementation bu
 `build-me` / `design-me`. It does not perform security audits — that's `secure-me` — though an
 obvious security smell spotted while testing (concatenated SQL, a missing authz check) is flagged
 as a finding and routed there rather than ignored.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **The §0 verification ladder is the default strategy frame**: V0 targeted / V1 surface
+  integration / V2 full unit (always before push) / V3 full E2E (release, schema/grant changes,
+  or scheduled). The pass/fail matrix names the rung and why it suffices for the tier.
+- **Live-database E2E is scheduled or release-gated, never casual**: runs serialized (one suite
+  at a time), followed by the repo's standing sweep procedure; failures file into BACKLOG
+  `## Next` as `agent-derived` findings. Shared fixtures must be restored unconditionally
+  (even on failure) — a spec that mutates a shared account/fixture and leaves it mutated is
+  itself a defect finding.
+- **Reuse build artifacts** across spec groups within a session where the runner allows.

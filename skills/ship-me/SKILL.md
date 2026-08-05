@@ -234,3 +234,12 @@ the technical-writer agent, owned and reviewed here (version, no secrets, no int
 outside a release run they belong to `document-me`. And version control is not yours to advance:
 `ship-me` stages its artifacts but never commits them — that hand-off belongs to `commit-me` — and
 it never pushes and never tags without an explicit ask.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **A release pays rung V3** of the §0 verification ladder (full unit + full E2E) before
+  anything touches a live environment — this is where the full E2E belongs, not per-run.
+  Live-DB E2E runs serialized and is followed by the repo's standing sweep procedure.
+- **Release close-out syncs BACKLOG.md**: deferred items, follow-up hardening, and rollback
+  notes file into `## Next`/`## Parked` so the next session starts from the queue, not from
+  memory of the deploy.

@@ -266,3 +266,17 @@ wrong for the user.
 is a thin pass-through — hand it straight to `design-me` / `redesign-me` or `build-me` and don't add a
 coordination layer it doesn't need. The coordination machinery (contract-freeze, integrate, verify) is
 for genuine both-cases only.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **Intake prints two classifications**, each with a one-line reason: the tier
+  (`Tier: … because …`; a full bench only for Medium+ with the trigger named; user prefix
+  `quick:` pins Trivial/Small, `full:` pins Medium+ — protected paths override `quick:` upward
+  only) and the fan-out classification (`Fan-out: parallel | serial | uncertain -> serial`;
+  parallel must pass §0's four gate points; **uncertainty runs serial**).
+- **BACKLOG.md is the pending-state home** (§0 "The standing queue"): read + echo `Now`/`Next`
+  at intake, check the `## Now` surface lock, sync at close-out. Handoffs go to the single
+  overwritten `docs/HANDOFF.md` — date-stamped handoff files are retired.
+- **Decision Policy** (§0): pre-authorized in-envelope choices are taken and logged to
+  `## Decided`, never silently; blocking questions are batched at a gate, not dribbled.
+- **Every packet's Details end with the `Where things are` block** (§0 packet spec).

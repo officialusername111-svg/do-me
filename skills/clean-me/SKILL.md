@@ -156,3 +156,12 @@ run-record audit trail, active state files) — so restraint is visible, not acc
 never silently swept. It never deletes data, secrets' files, database backups, or audit trails; it
 never rewrites git history; and it never pushes. If the "cleanup" is really a restructure (move
 folders, rename projects), that's `do-me`'s routing question, not a janitor's shortcut.
+
+## Overhaul addenda (canonical text: DISPATCH.md §0 — 2026-08-06)
+
+- **`docs/BACKLOG.md` and `docs/HANDOFF.md` are never junk** — they are the repo's canonical
+  pending state and handoff (§0 "The standing queue"). Never remove or "tidy" them.
+- **Date-stamped handoff files** (`HANDOFF-<date>*.md`, `NEXT-SESSION-PROMPT.md`) are retired by
+  the single-HANDOFF convention: once their content is merged into `docs/HANDOFF.md`/BACKLOG.md,
+  they are Tier-B removal candidates — **parked for the human's OK**, never auto-swept, since
+  they may hold decisions not yet merged.
