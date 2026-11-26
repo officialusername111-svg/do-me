@@ -39,8 +39,9 @@ behavior for that one run. Autonomy is the default; ceremony is the opt-in.
   Medium+ **parks as a proposal** in the run report. Findings produced *by* wave 1 never spawn a
   wave 2. An empty hunt is a successful hunt.
 - **Residual clarifying questions → typed.** Repo-derivable ambiguity → infer, take the safest
-  reversible option, log the assumption. An **external fact** on a money / statutory / rate /
-  rounding / penalty / interest / surcharge / exemption / date-boundary / personal-data surface →
+  reversible option, log the assumption. An **external fact** on a money / legal-rule / rate / fee /
+  rounding / penalty / discount / exemption / date-boundary / personal-data surface (the project's
+  `CLAUDE.md` and `.claude/rules/` name which of these it has) →
   **never assume**: park that dependent slice `blocked-on-fact` with the exact question phrased for
   the human, and complete the rest of the run.
 
@@ -50,7 +51,7 @@ One reviewer from the same model family is weak oversight; several **independent
 reviewers with different assignments catch what any one of them misses. The panel protocol:
 
 - **A panel is 3 parallel `plan-critic` dispatches, each briefed with a different lens** —
-  (1) *correctness/statutory*: is the logic and the law right; (2) *security/data*: what can leak,
+  (1) *correctness/rules*: is the logic right, and are the project's laws and business rules right; (2) *security/data*: what can leak,
   break, or be destroyed; (3) *simplicity/scope*: what grew beyond the ask, what is over-built.
   Each panelist receives ONLY the intake text, the brief's facts, and the plan/diff — repo access
   is for spot-verifying named files, never a sweep — and never another panelist's output, never
@@ -60,7 +61,7 @@ reviewers with different assignments catch what any one of them misses. The pane
   are unioned, never voted away. Disagreements between panelists are recorded verbatim in the
   review packet — a split panel is information the human wants, not noise to smooth over.
 - **When a panel convenes (right-sized — panels are expensive):**
-  - **Large tier**, or any work touching **protected paths** or a statutory/money/PII rule → full
+  - **Large tier**, or any work touching **protected paths** or a legal-rule/money/PII rule → full
     3-lens panel at the plan gate (and at the diff, if the work is already built).
   - **Medium tier** → single plan-critic (as before).
   - **Trivial / Small** → no reviewer; the mechanical gates alone carry it.
@@ -174,7 +175,7 @@ run's autonomous envelope (layout option A/B, library pick, naming), take the re
 and log it — `BACKLOG ## Decided`, tagged `auto-decided — reversible`, plus the run record
 (write-ahead). Decisions are *deferred-visible*, never invisible: the packet lists every one for
 one-shot review. **The always-ask floor is hard-coded and no policy block can override it**: the
-Hard gates list below, protected paths, deletes, money/statutory/PII surfaces, schema drops.
+Hard gates list below, protected paths, deletes, money/legal-rule/PII surfaces, schema drops.
 Questions that do block are **batched**: collect them and ask once at the next natural gate
 (AskUserQuestion, up to 4) instead of one question per turn — in fire-and-forget runs they park
 `blocked-on-fact` exactly as before.
@@ -236,7 +237,9 @@ Three rules eliminate most of it:
 
 **1. Explore once, brief everyone — the RUN-BRIEF.** The orchestrating skill reads the project
 **once** at intake and distills a compact brief (a `## Run Brief` section of PLAN.md, or an inline
-block for Small runs): the stack in one line, the conventions that bind (naming, data access,
+block for Small runs): the stack in one line, the **domain line** (who uses the project and which
+laws or business rules bind it, with a link to its `.claude/rules/domain*.md` — the toolkit itself
+carries no domain), the conventions that bind (naming, data access,
 validation patterns — with one example file each), the **surface map** (the exact files this run
 touches, one line each on what they are), the frozen contract, the acceptance criteria, and the
 **verify line** — build command, test-runner command, test project paths, and the intake
@@ -311,14 +314,47 @@ where 5 would do has a finding-worthy efficiency defect even though it's "within
    `[Ignore]`), or weakened** → the run demotes to **parked-for-human**, not committed. Developer
    agents may **not** modify existing tests during attempts (reciprocal to the tester read-only
    rule — see Rules §7).
-3. **Protected paths clean.** Files implementing rates / penalties / interest / surcharges /
-   rounding / exemptions, and migrations touching assessment / collection / billing tables, may be
-   *modified* autonomously but are **never auto-committed** — they **park for human review** in the
-   review packet. (Per-repo globs live in the project's `.claude/settings.local.json` under
-   `autonomy.protectedPaths`; absent that, the skill matches on the keyword set above. The tester
+3. **Protected paths clean.** Files on the project's protected list may be *modified*
+   autonomously but are **never auto-committed** — they **park for human review** in the review
+   packet. The list is the project's own: `.claude/protected-paths.txt` at the repo root, one
+   pattern per line (for a tax system: rate / penalty / interest / surcharge / rounding /
+   exemption code and assessment / collection / billing migrations). **No file means nothing is
+   protected** — the toolkit carries no default list, because what is high-stakes differs per
+   project. The `guard-green.sh` hook reads the same file and blocks such a commit. (The tester
    direction of test-integrity is backstopped too — see Rules 2, tree-diff across read-only-agent
    dispatches.)
 4. No secret-bearing file is staged (enforced by the guard hook, below).
+5. **No inert behaviour.** For every behaviour the run added or changed, breaking it on
+   purpose must turn the suite **red**. A promise nobody would notice the breaking of is not
+   being kept — it is only being described. Conditions 1 and 2 cannot see this: a feature can
+   be specified, built, fully unit-tested, green, and still do nothing, because unit tests
+   assert that a function *returns* what you expected while this asserts that the function
+   *matters*. The two come apart exactly when a feature is composed wrongly with its
+   neighbours — every part correct, the whole inert — which is the shape of bug that reaches
+   users. **The evidence is executed, not argued**: the run states, per behaviour, the edit it
+   made and that the suite went red.
+
+   *Provenance: added 10 Aug 2026 after a blind panel caught a streak-freeze feature in
+   `01.KnotRush` that would have shipped green and done nothing on every code path. Applying
+   the check retroactively to that repo's 408 passing tests found a second one — a documented,
+   load-bearing guarantee whose own dedicated test passed with the guarantee deleted.*
+
+   **The cheap implementation** (a manifest plus ~150 lines of script, no mutation-testing
+   framework): a JSON list of `{id, promise, file, find, replace}`, and a runner that applies
+   each one-line edit, rebuilds, runs the suite, requires red, and restores via
+   `git checkout --`. Scope it to the run's own diff — this is targeted mutation testing, not
+   a whole-repo sweep, so it costs one suite run per behaviour and nothing else. Three
+   verdicts worth distinguishing: **PROVEN** (red, as it must be), **INERT** (green — the
+   finding), and **UNREACHABLE** (green, but the entry declares itself defensive dead code
+   with a stated reason; if it ever flips to red, the reason is stale and that is also a
+   finding). A reference implementation is at
+   `D:\WorkDirectory\GameDev\01.KnotRush\tools\dotnet-tests\prove-it-can-fail.ps1`.
+
+   **Write the promises down before the code exists.** The manifest carries a `pending`
+   section listing promises owed by a future run; that run cannot close until each is moved
+   into the live list and made PROVEN. This is what binds a design decision to executable
+   evidence that it does something, and it is the specific mechanism that would have caught
+   the freeze.
 
 **Non-code lane:** a diff touching **only** documentation, `CLEAN-HISTORY.md`, and
 gitignored/state files — no source, config, or migration file — satisfies condition 1 through the
@@ -335,7 +371,7 @@ unchanged. (Distinct from the run-record carve-out under "Run identity", which e
   final green — one merge commit, so rollback is `git revert -m 1 <merge-sha>`. Every commit also
   carries an `Autonomous-Run: <run-id>` trailer (`git log --grep` lists a run's commits).
 - **Trivial lane (right-sized ceremony):** a Trivial run — zero dispatches, no protected-path or
-  statutory/money/PII touch — commits **directly to main**, no `auto/` branch or merge commit; the
+  legal-rule/money/PII touch — commits **directly to main**, no `auto/` branch or merge commit; the
   `Autonomous-Run: <run-id>` trailer is the revert handle (`git log --grep` finds it,
   `git revert <sha>` undoes it). Decision trail = the commit body plus the in-thread packet — no
   per-run `docs/agent-runs/<id>.md` file, but the one-line `INDEX.md` entry is still appended. A

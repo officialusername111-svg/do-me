@@ -8,10 +8,14 @@
 #    Any git call carrying --amend / rebase / filter-branch is blocked here; §0 keeps
 #    history tamper-evident. No trailer bypass — get the human's OK, then run it as a
 #    single plain command the permission layer can see (`git rebase ...` is ASK-tier).
-# 2. On `git commit`: block if a protected path is staged (§0 GREEN 3 — rate/penalty/
-#    interest/surcharge/rounding/exemption code, assessment/collection/billing
-#    migrations) or if the staged diff deletes a test file or skips/ignores an existing
-#    test (§0 GREEN 2). A commit the human explicitly approved may carry a
+# 2. On `git commit`: block if a protected path is staged (§0 GREEN 3 — the project's
+#    own list, read from `.claude/protected-paths.txt` at the repo root; no file means
+#    nothing is protected) or if the staged diff deletes a test file or skips/ignores an
+#    existing test (§0 GREEN 2).
+#
+#    protected-paths.txt format: one extended regex (grep -E) per line, matched against
+#    each staged path (repo-relative). Lines are case-sensitive; start a line with `i:`
+#    to match it case-insensitively. Blank lines and lines starting with `#` are ignored. A commit the human explicitly approved may carry a
 #    `Human-Approved: <reason>` trailer in its message to pass these two gates — the
 #    trailer lands in history, so the approval stays auditable.
 
@@ -47,12 +51,23 @@ staged=$($gitcmd diff --cached --name-only 2>/dev/null)
 [ -z "$staged" ] && exit 0
 
 # --- Protected paths (§0 GREEN 3): modified autonomously, never auto-committed ---
-# Case-sensitive camelCase stems (Rate not "generate"/"migrate") plus separator-prefixed
-# lowercase forms; migrations touching assessment/collection/billing tables.
-protected=$(printf '%s\n' "$staged" | grep -E '(Rate|Penalt|Interest|Surcharge|Rounding|Exempt|[_/.-](rate|penalt|interest|surcharge|rounding|exempt))')
-migrations=$(printf '%s\n' "$staged" | grep -iE 'migrations?/.*(assess|collect|billing)')
-if [ -n "$protected$migrations" ]; then
-  echo "Blocked: protected path staged — $(printf '%s %s' "$protected" "$migrations" | tr '\n' ' '). Per DISPATCH.md §0 GREEN 3, rate/penalty/interest/surcharge/rounding/exemption code and assessment/collection/billing migrations are never auto-committed: park them for human review in the packet. A commit the human explicitly approved adds a 'Human-Approved: <reason>' trailer to its message." >&2
+# The list is the PROJECT's, not the toolkit's: what counts as high-stakes code (tax rates,
+# payroll formulas, prize odds...) differs per project. No list file = nothing protected.
+toplevel=$($gitcmd rev-parse --show-toplevel 2>/dev/null)
+listfile="$toplevel/.claude/protected-paths.txt"
+protected=""
+if [ -n "$toplevel" ] && [ -f "$listfile" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    line=$(printf '%s' "$line" | tr -d '\r')
+    case "$line" in ''|'#'*) continue ;; esac
+    flags="-E"
+    case "$line" in i:*) flags="-iE"; line="${line#i:}" ;; esac
+    hits=$(printf '%s\n' "$staged" | grep $flags -- "$line" 2>/dev/null)
+    [ -n "$hits" ] && protected="$protected $hits"
+  done < "$listfile"
+fi
+if [ -n "$protected" ]; then
+  echo "Blocked: protected path staged — $(printf '%s' "$protected" | tr '\n' ' '). This project lists these paths in .claude/protected-paths.txt. Per DISPATCH.md §0 GREEN 3 they are never auto-committed: park them for human review in the packet. A commit the human explicitly approved adds a 'Human-Approved: <reason>' trailer to its message." >&2
   exit 2
 fi
 

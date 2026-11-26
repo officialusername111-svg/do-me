@@ -77,7 +77,7 @@ mark the finding **traced, not reproduced**.
 
 **Classify before you report.** Every candidate lands in exactly one bucket:
 
-- **Improvement (yours).** No acceptance criterion, statutory rule, or documented requirement is
+- **Improvement (yours).** No acceptance criterion, binding rule, or documented requirement is
   violated; the behavior is as-built and as-scoped — but logically incomplete or incoherent for the
   user. Report it.
 - **Defect (flag, don't hold).** An actual criterion or documented behavior *is* violated. Flag it

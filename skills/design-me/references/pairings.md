@@ -37,5 +37,5 @@ Two artifact skills serve the **planning/approval stage**, not the product code:
   approved.
 - **`brand-guidelines`** (if installed) — applies **Anthropic's** brand (colors, typography) to
   artifacts. Use it to make prototypes, decks, and review documents look consistent and finished.
-  **Never apply it to the product UI**: LGU systems carry their own (government) identity, and the
+  **Never apply it to the product UI**: each product carries its own identity, and the
   project's existing tokens — not Anthropic's palette — remain the source of truth for real screens.

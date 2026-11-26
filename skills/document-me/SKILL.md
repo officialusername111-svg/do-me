@@ -2,7 +2,7 @@
 name: document-me
 description: >-
   Produce and maintain documentation that matches shipped reality: README, plain-language end-user
-  guides for non-technical LGU staff, admin/operator guides, API and inline reference, release
+  guides for the project's non-technical users, admin/operator guides, API and inline reference, release
   notes, and a shared GLOSSARY.md of domain terms — every claim derived from and verified against
   the actual code, never from memory. Use WHENEVER the user asks to "document this", "write the
   README", wants a "user guide" or a "how-to for the staff", says "update the docs", asks for
@@ -49,7 +49,8 @@ deltas:
 
 Before drafting anything, name who it is for, and write to exactly that reader:
 
-- **End user** — non-technical LGU government staff. Plain language, numbered click-by-click
+- **End user** — the project's non-technical users (who they are comes from its `CLAUDE.md`
+  and `.claude/rules/domain*.md`). Plain language, numbered click-by-click
   steps, screenshots where the tooling allows, zero jargon. A term that can't be avoided goes in
   `GLOSSARY.md` and is used identically everywhere.
 - **Operator / admin** — whoever installs, configures, backs up, and restarts the system.
@@ -95,9 +96,10 @@ tier:
 - **Shorter is a feature.** Cutting a section readers don't need is an improvement, and in a doc
   audit, bloat is a finding with the same standing as a stale claim.
 
-> Context note: these are government / LGU internal systems. The end users are clerks and office
-> staff, not developers — the user guide is the artifact most likely to be printed and taped next
-> to a monitor. Write it so that works.
+> Context note: read the project's domain rules for who the end users are. They are usually not
+> developers — for an office system the user guide is the artifact most likely to be printed and
+> taped next to a monitor; for a phone-first app it may be one short help screen. Write it so that
+> works for them.
 
 ## The cycle — read the build, then write
 

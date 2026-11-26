@@ -9,7 +9,7 @@ description: >-
   when a test starts failing, an exception surfaces in logs, or a recent change silently broke
   behavior elsewhere. Operates INDEPENDENTLY: it reproduces, diagnoses, fixes, and proves without
   being told each step. Invoke with /fix-me. Defect reports start here regardless of layer — a plain
-  backend bug report ("the assessment save is broken") belongs here, not to build-me or do-me;
+  backend bug report ("the order save is broken") belongs here, not to build-me or do-me;
   build-me / design-me / do-me receive the completed diagnosis when the fix outgrows a repair.
   Defect resolution only — for new features or enhancements use do-me / build-me / design-me; for
   structural UI rework use redesign-me.
@@ -35,8 +35,8 @@ little. Per the Autonomy Contract (`do-me/references/DISPATCH.md` §0, canonical
 - On a **GREEN** run (the regression test observed failing-before/passing-after is the executed-test
   evidence; test-integrity clean; protected paths clean; no staged secret) the fix auto-invokes
   `commit-me`. In `manual` mode, stage and hand off.
-- If the root-cause fix lands on a **protected path** (rate/penalty/interest/rounding/exemption code,
-  or an assessment/collection migration), the fix is made and **staged but parked for human review**
+- If the root-cause fix lands on a **protected path** (a file on the project's
+  `.claude/protected-paths.txt` list), the fix is made and **staged but parked for human review**
   in the packet — not auto-committed.
 - **A Medium/Large diagnosis faces a refuter before hand-off:** when the root cause outgrows a
   repair and the diagnosis document is about to be carried to `build-me` / `design-me` / `do-me`,
@@ -92,8 +92,7 @@ silencing the error where it surfaced. Right-sizing means avoiding both.
   side-effect of one fix.
 - **Skipping diagnosis is never right-sizing.** Trivial drops ceremony, not evidence.
 
-> Context note: in this stack (ASP.NET Core MVC + Razor, EF Core/Dapper on SQL Server, LGU internal
-> systems) the evidence usually lives in the exception detail, the application logs, the generated
+> Context note: in this stack (ASP.NET Core MVC + Razor, EF Core/Dapper on SQL Server) the evidence usually lives in the exception detail, the application logs, the generated
 > SQL, and the actual rows in the table. Read those before forming any theory — the real data
 > contradicts a plausible story more often than not.
 

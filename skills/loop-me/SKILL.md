@@ -103,7 +103,7 @@ the table was drawn. Gauge the batch before building anything:
    then risk. Medium/Large batches: write `LOOP-STATE.md` now and run the **plan-critic** over the
    queue plan (autonomous), or **stop for the human checkpoint** in `manual` mode — present the queue
    with tiers and proposed order for reorder/drop before anything executes. The critic's
-   `blocked-on-fact` parks (a concern hinging on a statutory/money/PII fact absent from the repo) are
+   `blocked-on-fact` parks (a concern hinging on a legal-rule/money/PII fact absent from the repo) are
    marked `blocked` and skipped, not guessed. A dropped item is marked `dropped` with a one-line note — it
    stays in the accounting; it is never silently erased.
 3. **Allocation — `build-me` is the main path.** Mark the task `active` and **increment its
@@ -240,7 +240,7 @@ List the logic-hunt findings — per finding: LH-id, gap type, observed vs coher
 evidence, and its outcome (`developed` in the follow-up wave with an evidence pointer / `parked as
 proposal` / `routed to fix-me` / `unresolved` after 3 attempts), plus the follow-up queue's own
 accounting. In autonomous mode this lives in the **review packet** — do not publish an external
-artifact (internal LGU data egress with no one gating on it). In `manual` mode you may additionally
+artifact (internal data egress with no one gating on it). In `manual` mode you may additionally
 render it as an `artifact-design` page. If the hunt found nothing, say so in-thread.
 
 ## Definition of done — self-check before responding

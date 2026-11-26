@@ -37,11 +37,26 @@ literal=$(printf '%s' "$cmd" | grep -oE 'git[^"]*add[^"]*' | sed -E 's/^.*add//'
 # Chained staging: `git add -A; git commit ...` in ONE tool call, a wildcard add, or
 # `git commit -a` all stage files AFTER this hook runs, so the index above is blind to
 # them. Predict the stage from the working tree: untracked + modified per porcelain.
+#
+# `add`/`commit` must appear as actual git SUBCOMMANDS, not as bare substrings: the
+# whole hook payload (commit message included) is searched, so a message containing
+# "address" or "added" would otherwise be read as a chained `git add`.
+# The leading class is "any non-word character" so it still matches `git` sitting
+# right after the payload's JSON quote, while refusing to match inside a word.
+sub='(^|[^[:alnum:]_])git[[:space:]]+(-C[[:space:]]+[^[:space:]]+[[:space:]]+)?'
+re_add="${sub}"'add([[:space:]]|$)'
+re_commit="${sub}"'commit([[:space:]]|$)'
+re_commit_a="${sub}"'commit[[:space:]]+([^[:space:]]+[[:space:]]+)*-[a-zA-Z]*a'
+
 pending=""
-if printf '%s' "$cmd" | grep -qiE 'git[^"]*add[^"]*([[:space:]](-A|--all|\.)([[:space:]]|;|$)|\*)' \
-   || { printf '%s' "$cmd" | grep -qiE 'git[^"]*add' && printf '%s' "$cmd" | grep -qiE 'git[^"]*commit'; } \
-   || printf '%s' "$cmd" | grep -qiE 'git[^"]*commit[^"]*[[:space:]]-[a-zA-Z]*a'; then
-  pending=$($gitcmd status --porcelain 2>/dev/null | sed -E 's/^.{3}//' | sed -E 's/^"(.*)"$/\1/')
+untracked=""
+if { printf '%s' "$cmd" | grep -qiE "$re_add" \
+     && printf '%s' "$cmd" | grep -qiE '[[:space:]](-A|--all|\.)([[:space:]]|;|$)|\*'; } \
+   || { printf '%s' "$cmd" | grep -qiE "$re_add" && printf '%s' "$cmd" | grep -qiE "$re_commit"; } \
+   || printf '%s' "$cmd" | grep -qiE "$re_commit_a"; then
+  porcelain=$($gitcmd status --porcelain 2>/dev/null)
+  pending=$(printf '%s' "$porcelain" | sed -E 's/^.{3}//' | sed -E 's/^"(.*)"$/\1/')
+  untracked=$(printf '%s' "$porcelain" | grep -E '^\?\?' | sed -E 's/^.{3}//' | sed -E 's/^"(.*)"$/\1/')
 fi
 
 candidates=$(printf '%s\n%s\n%s\n' "$staged" "$literal" "$pending" | tr ' ' '\n' | sed '/^$/d' | sort -u)
@@ -81,8 +96,14 @@ content_msg="Blocked: the staged (or about-to-be-staged) content contains what l
 
 # The guard scripts' own source contains these patterns as literals, so content scans
 # exclude hooks/*.sh (the filename screen above still covers everything, everywhere).
+#
+# Only ADDED lines are scanned. A diff carries unchanged context lines too, and judging
+# a commit by code it is not introducing is what makes an old, benign line block an
+# unrelated change.
+added_lines() { grep -E '^\+' | grep -vE '^\+\+\+'; }
+
 if [ -n "$staged" ]; then
-  if $gitcmd diff --cached -- ':(exclude)hooks/*.sh' ':(exclude)*/hooks/*.sh' 2>/dev/null | grep -qiE "$content_re"; then
+  if $gitcmd diff --cached -- ':(exclude)hooks/*.sh' ':(exclude)*/hooks/*.sh' 2>/dev/null | added_lines | grep -qiE "$content_re"; then
     echo "$content_msg" >&2
     exit 2
   fi
@@ -91,10 +112,14 @@ fi
 # Chained case: the secret isn't in the index yet. Scan the unstaged diff (modified tracked
 # files) and the first 50 untracked/pending candidates directly.
 if [ -n "$pending" ]; then
-  if $gitcmd diff -- ':(exclude)hooks/*.sh' ':(exclude)*/hooks/*.sh' 2>/dev/null | grep -qiE "$content_re"; then
+  if $gitcmd diff -- ':(exclude)hooks/*.sh' ':(exclude)*/hooks/*.sh' 2>/dev/null | added_lines | grep -qiE "$content_re"; then
     echo "$content_msg" >&2
     exit 2
   fi
+  # Whole-file scan is for UNTRACKED files only: everything in them is about to be
+  # introduced, so the file IS the added lines. Modified tracked files are already
+  # covered by the diff above, and scanning them whole would judge a commit by
+  # pre-existing code it never touched.
   while IFS= read -r f; do
     [ -z "$f" ] && continue
     case "$f" in hooks/*.sh|*/hooks/*.sh) continue ;; esac
@@ -105,7 +130,7 @@ if [ -n "$pending" ]; then
       exit 2
     fi
   done <<EOF
-$(printf '%s\n' "$pending" | head -n 50)
+$(printf '%s\n' "$untracked" | head -n 50)
 EOF
 fi
 

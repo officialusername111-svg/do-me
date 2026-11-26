@@ -39,7 +39,7 @@ shippability. Everything that reaches an environment waits for the human. `/do-m
 nothing about ship-me.
 
 One §0 pattern does apply here: **the runbook faces the 3-lens blind panel before the human sees
-it** (correctness/statutory, security/data, simplicity/scope — §0 "Independent review panels").
+it** (correctness/rules, security/data, simplicity/scope — §0 "Independent review panels").
 The panel cannot approve a deploy — only the human can — but it catches a wrong rollback step, a
 secret in a runbook line, or an over-built procedure *before* the human spends their approval on a
 flawed document. Panel findings are fixed or noted in the runbook the human reviews.
@@ -92,15 +92,15 @@ gets the artifact safely onto the target — not the most a DevOps toolchain can
   nobody maintains is worse than a runbook someone follows.
 - **No container or orchestration layer nobody asked for.** IIS hosting an ASP.NET Core app is the
   deployment model, not a problem to be modernized away mid-release.
-- **The runbook matches the real environment** — IIS on a government office PC, SQL Server Express,
+- **The runbook matches the real environment** — for example IIS on an office PC, SQL Server Express,
   possibly no internet — not a cloud fantasy. Steps a stressed human can actually execute there.
 - **No new deploy tooling without a named reason.** Before adding a deployment framework, say in
   one line which concrete requirement makes `dotnet publish` + a runbook insufficient. If you
   can't name it, don't add it.
 
-> Context note: these are LGU internal systems — the "server" is often a Windows PC in an office,
-> the database is SQL Server Express, and the person executing a future redeploy may be
-> non-technical government staff. Write runbooks for that person: exact commands, exact paths,
+> Context note: read the project's `CLAUDE.md` for where it runs. For internal systems the "server"
+> is often a Windows PC in an office, the database is SQL Server Express, and the person executing
+> a future redeploy may be non-technical staff. Write runbooks for that person: exact commands, exact paths,
 > what success looks like at each step, and what to do when it doesn't appear.
 
 ## The release cycle

@@ -5,7 +5,7 @@ description: >-
   gauges its complexity, and routes it to the right skill and the right amount of process — strictly
   avoiding over-engineering. Use WHENEVER the user asks to build, change, implement, refactor,
   optimize, or harden something and hasn't already pinned it to UI or backend — "add X",
-  "make Y work", "implement the procurement abstract", "speed this up". Defect reports — "X is
+  "make Y work", "implement the monthly report", "speed this up". Defect reports — "X is
   broken", "fix this", an error message, stack trace, or regression — start at fix-me regardless of
   layer, not here; do-me re-enters only when fix-me's completed diagnosis spans both domains. Routes
   UI/UX work to design-me / redesign-me, backend work to build-me, and coordinates the two
@@ -37,7 +37,7 @@ wording in this file or the skills you route to. In brief, for this skill:
   terminal state (`done-green` / `done-parked` / `unresolved` / `aborted`). The human saying
   **"stop"** aborts to the packet immediately. New work after the terminal state is a NEW run.
 - Plan/contract approval is replaced by an advisory **plan-critic** review (§0), not a user prompt —
-  escalating to a **3-lens blind panel** (correctness/statutory, security/data, simplicity/scope)
+  escalating to a **3-lens blind panel** (correctness/rules, security/data, simplicity/scope)
   for Large tier or anything touching protected paths (§0 "Independent review panels").
 - A run that ends **GREEN** (§0's mechanical definition — executed tests pass, test-integrity clean,
   protected paths clean, no staged secret) auto-invokes `commit-me`. Protected-path and
@@ -89,7 +89,7 @@ Read the request and the codebase and decide:
 
 When unsure, infer from where the change actually lands in the code, not from how the user phrased it.
 A "make the form save correctly" request is usually **both**; a "the button is the wrong colour" is
-frontend; a "the tax is computed wrong" is backend.
+frontend; a "the total is computed wrong" is backend.
 
 **Complexity — what tier?**
 - **Trivial** — a one-line/obvious fix, a copy or style tweak, a null guard. No team, no plan.
@@ -173,7 +173,7 @@ approval; parked slices wait, the rest proceeds. In `manual` mode the human appr
 plan before parallel build starts. Small both-cases go contract-first with no gate either way.
 
 **Prototype only in manual mode.** A clickable `web-artifacts-builder` prototype is an *approval*
-artifact — it only pays when a human is gating. In autonomous mode, skip it (publishing internal LGU
+artifact — it only pays when a human is gating. In autonomous mode, skip it (publishing internal
 UI externally is needless data egress with no one waiting to approve it); put screenshots of the
 **real** built UI in the review packet instead. In `manual` mode, for a Medium/Large both-case with a
 real UI surface, render the frozen contract as a prototype so the human approves a walkable mock

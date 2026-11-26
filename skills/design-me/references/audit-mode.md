@@ -10,7 +10,7 @@ into this self-directed mode. You are not waiting for a bug list; **you produce 
 **Be independent.** Decide what's wrong, decide what matters most, and decide what to change. Don't
 ask the user to tell you the problems — that's the job. When a fix is genuinely ambiguous about
 intent (e.g. which brand color is canonical), **pick the safe default, log the assumption, and
-proceed** — in autonomous mode you don't stop to ask (only an external money/statutory/PII fact
+proceed** — in autonomous mode you don't stop to ask (only an external money/legal-rule/PII fact
 parks). State assumptions and proceed.
 
 Run this loop:

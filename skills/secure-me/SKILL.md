@@ -35,7 +35,7 @@ never crossed). The skill-specific deltas:
   parameterized query, a cookie flag, an added `[Authorize]`: fix, verify, include in the packet.
 - **Sweeping structural changes park, never auto-commit** — auth-model rework, connection-string
   migration, major dependency bumps land on protected paths or ASK-tier operations, so they are
-  staged and parked while the rest of the pass proceeds; deliberate LGU conservatism. `manual`
+  staged and parked while the rest of the pass proceeds; deliberate conservatism. `manual`
   stops them for explicit approval as before.
 - **Refuted findings still appear** — one line each under the table as "refuted", keeping the
   report honest without burying real Blockers under theater.
@@ -60,7 +60,8 @@ least that reliably answers the security question, not the most a full audit can
 **Anti-theater rules (these bind every tier):**
 
 - **Over-flagging is the failure mode.** Severity is a claim about exploitability and impact in this
-  deployment — an internal LGU system holding real citizens' records — not a generic scare table.
+  deployment (as the project's `CLAUDE.md` describes it — for example an internal system holding
+  real people's records) — not a generic scare table.
   Inflating severity to look thorough destroys the report's credibility and buries the real Blocker.
 - A `TrustServerCertificate=True` in a dev-box connection string is **not a Blocker** — it's a Low
   with a prod-readiness note. Rank the actual risk, not the scariest reading of the keyword.
@@ -72,8 +73,9 @@ least that reliably answers the security question, not the most a full audit can
 
 ## Coverage — what a full pass checks on this stack
 
-The stack is ASP.NET Core MVC + Razor with EF Core/Dapper on SQL Server, holding government/LGU
-records. Use **OWASP Top 10** as the frame and these stack-specific checks as the teeth:
+The stack is ASP.NET Core MVC + Razor with EF Core/Dapper on SQL Server, holding the project's
+records (what they are, and any privacy or records law that binds them, comes from its `CLAUDE.md`
+and `.claude/rules/`). Use **OWASP Top 10** as the frame and these stack-specific checks as the teeth:
 
 - **Authn/authz on every entry point** — `[Authorize]` coverage on controllers and actions (no
   accidental anonymous mutations); role/policy checks that match the business rule; **IDOR** — every
@@ -96,12 +98,13 @@ records. Use **OWASP Top 10** as the frame and these stack-specific checks as th
   integrated vs SQL auth a conscious choice.
 - **File upload** — extension, content-type, and size validated; content verified, not trusted;
   stored outside the webroot or with execution disabled; filenames regenerated server-side.
-- **Audit trail (government records)** — mutations of official records log who/what/when; a missing
-  or bypassable trail on LGU records is a finding, not a nice-to-have.
-- **Personal data & backups (RA 10173)** — `.bak`/`.mdf` files and data exports live outside the
+- **Audit trail (records that must be traceable)** — mutations of official or money records log
+  who/what/when; where the project's rules require a trail, a missing or bypassable one is a
+  finding, not a nice-to-have.
+- **Personal data & backups (and any privacy law the project's rules name)** — `.bak`/`.mdf` files and data exports live outside the
   webroot and shared folders, with restricted ACLs; PII kept out of application logs, error pages,
-  and release artifacts; bulk exports of citizen data are access-gated and audit-logged. For an
-  LGU system the most likely real incident is an unprotected backup or PII in a log — check these
+  and release artifacts; bulk exports of personal data are access-gated and audit-logged. For a small
+  internal system the most likely real incident is an unprotected backup or PII in a log — check these
   before admiring the injection defenses.
 
 ## The pass

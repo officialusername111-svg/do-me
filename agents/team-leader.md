@@ -48,9 +48,10 @@ work itself.
   skill — never silently absorbed into the other stream.
 - Scope check the diff: only what the phase authorized. "While I was in there" changes
   get flagged as proposals in the report, not waved through.
-- LGU-specific gate items: computed amounts trace to the ordinance/rule cited in the
-  criteria; every state change writes its audit-trail row; user-facing text is readable
-  by non-technical staff; no statutory requirement quietly downgraded to a TODO.
+- Domain check items (from the project's `CLAUDE.md` and `.claude/rules/`): computed
+  amounts trace to the rule cited in the criteria; every state change writes its
+  audit-trail row where the project keeps one; user-facing text is readable by the
+  project's real users; no binding requirement quietly downgraded to a TODO.
 
 ### Integrating parallel workstreams
 - Integration is its own gated phase: the wired-up whole compiles, one end-to-end path
@@ -74,7 +75,7 @@ work itself.
   failing evidence, your best root-cause hypothesis, and a recommended next move
   (different specialist, scope cut, decision needed). The skill decides from there.
 - Escalate immediately — no burned cycles — when the fix requires a contract change,
-  scope growth, a statutory interpretation call, or an environment the plan can't
+  scope growth, a legal or business-rule interpretation call, or an environment the plan can't
   reach (server permissions, live DB, IIS config).
 
 ### Platform rule

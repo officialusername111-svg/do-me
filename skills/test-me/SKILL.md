@@ -66,7 +66,7 @@ private internals that shatter on the next refactor. Gauge the work before writi
 - **Medium / Large** (a feature, a multi-surface change, anything money- or compliance-sensitive):
   a written **test plan** first — the surfaces risk-ranked, then for each: happy path,
   failure/empty/error states, validation paths, authz paths, and concurrency/duplicate-submit
-  where the domain warrants it (assessments, payments, document routing). Then execute the plan.
+  where the domain warrants it (payments, totals, anything the project's rules call high-stakes). Then execute the plan.
 
 **Anti-over-engineering rules (these bind every tier):**
 
@@ -76,7 +76,7 @@ private internals that shatter on the next refactor. Gauge the work before writi
   and CI config to prove one endpoint returns 200. Propose the harness as a finding if it's worth
   having; don't build it as a side effect.
 - **Coverage is a byproduct, not a goal.** Never chase 100%. Rank surfaces by risk and blast
-  radius; an untested statutory calculation outranks fifty untested property getters.
+  radius; an untested money or rule calculation outranks fifty untested property getters.
 - **Test behavior and contracts, not implementation details.** Assert on what the caller observes —
   responses, persisted state, emitted effects — not on private methods, call counts, or internal
   structure. A test that breaks when the implementation is refactored without a behavior change is

@@ -1,8 +1,20 @@
 # do-me — a right-sized Claude Code toolkit
 
-A complete, global-first Claude Code setup for solo/small-team development on the
-**ASP.NET Core MVC + Razor + EF Core/Dapper + SQL Server (often Express)** stack, tuned for
-government/LGU internal systems where statutory correctness and audit trails outrank scale.
+A complete Claude Code setup for solo/small-team development on the
+**ASP.NET Core MVC + Razor + EF Core/Dapper + SQL Server (often Express)** stack, where
+correctness and audit trails outrank scale.
+
+**Shared "how", local "what".** The toolkit installs once into `~/.claude` and says only *how to
+work*. It is neutral about what any project is. Each project says *what it is* in its own
+`CLAUDE.md` and `.claude/` folder:
+
+- `.claude/rules/domain*.md` — who uses it, its laws or business rules, its stakes. The agents
+  read their users and rules from here (for example a government project keeps its statutes and
+  audit rules in `domain-lgu.md`; a commercial app describes its customers in `domain.md`).
+- `.claude/protected-paths.txt` — files an automatic run may change but never commit without the
+  human's OK (one `grep -E` pattern per line; `i:` prefix ignores case). No file means nothing is
+  protected.
+- Project-only helpers, settings and permissions. Never copies of the shared skills or agents.
 
 Its organizing idea: **skills own process, agents own craft, one registry owns the wiring** — and
 everything is right-sized: the lightest process that reliably does the job.
@@ -68,7 +80,7 @@ Each carries concrete, stack-specific expertise (patterns, pitfalls, checklists)
 **Review & verification bench (5)** — the oversight the autonomy design runs on: plan-critic
 (advisory plan/diff reviewer, panel member, per-finding refuter), logical-hunter (post-run logic
 hunt), security-skeptic (trust-assumption architect), reference-enforcer (visual-fidelity gate),
-everyday-user (non-technical clerk persona walk).
+everyday-user (walk-through as the project's least confident real user).
 
 All run headless: ambiguity comes back in their report; the dispatching skill escalates to the
 human. Agents are dispatched by skills, not invoked directly — the two registry-sanctioned
@@ -80,13 +92,17 @@ DISPATCH.md.
 - `hooks/guard-secrets.sh` — PreToolUse guard blocking staging/committing of secret-bearing files
   and content (`.env`, environment appsettings, keys; connection-string and JSON-form secrets),
   including chained `git add -A; git commit` calls.
-- `hooks/guard-green.sh` — PreToolUse backstop for GREEN's protected-path and test-integrity
-  clauses, plus flag-order history rewrites (`git commit -a --amend`) that prefix permission
+- `hooks/guard-green.sh` — PreToolUse backstop for GREEN's protected-path (read from the
+  project's `.claude/protected-paths.txt`) and test-integrity clauses, plus flag-order history rewrites (`git commit -a --amend`) that prefix permission
   rules cannot see.
 - `hooks/count-dispatches.sh` — PreToolUse hook on subagent dispatch enforcing the §0 run budget
   (default 40) mechanically.
+- `hooks/guard-stalled-tasks.sh` — PreToolUse watchdog for background tasks that can never finish.
+- `hooks/plain-words.sh` (UserPromptSubmit) and `hooks/plain-words-check.sh` +
+  `plain-words-check.py` (Stop) — put the plain-words reporting rule in context on every prompt,
+  and block a reply that still carries too much jargon.
 - `config/settings.fragment.json` — the hook wiring + the ALLOW/ASK permission tiers.
-- `config/CLAUDE.md` — global working preferences (global-first rule, entry convention, stack).
+- `config/CLAUDE.md` — global working preferences (shared-how / local-what rule, entry convention, reporting).
 - `config/subagent-driven-default.json` — SessionStart standing default for subagent-driven
   development on substantive multi-step tasks.
 

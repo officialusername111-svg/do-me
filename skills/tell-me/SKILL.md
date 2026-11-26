@@ -55,7 +55,7 @@ worst colour of its parts.
 - Name things by what they do for the reader, not what they are called inside the system
   ("the screen where staff encode payments", not "the PaymentIntake view").
 - A technical word may appear only when the reader must act on it (a command to run, a file to
-  open, an ordinance to check). Give it a plain meaning in brackets the first time:
+  open, a rule to check). Give it a plain meaning in brackets the first time:
   "I saved the change (commit `abc1234` — one command undoes it, listed in Details)."
 
 ## Translation table — use the right column
@@ -80,8 +80,8 @@ worst colour of its parts.
   wrong is worse than a technical one that is right.
 - **When the user asks in technical terms**: answer at their level — a developer asking about a
   join gets a join. The shape above still applies; only the vocabulary moves up.
-- **Legal/statutory names**: an ordinance number or form name is the real name — keep it, and say
-  what it is ("City Ordinance 2019-114, the rule that sets the rounding for centavos").
+- **Legal and rule names**: a law, policy, or form name is the real name — keep it, and say
+  what it is ("Policy 2019-114, the rule that sets the rounding for cents").
 
 ## Common mistakes
 

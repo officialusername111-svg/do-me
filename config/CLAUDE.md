@@ -1,9 +1,23 @@
-# Global working preferences (all projects)
+# Global instructions
 
-## Toolkit — global-first
-My Claude Code setup lives here in `~/.claude/` and applies to every project. Do not create
-per-project copies of skills, agents, or commands; project `.claude/` folders hold only genuinely
-project-specific settings (e.g., extra permission grants in `settings.local.json`).
+## UI development — sample-and-approve gate
+For any UI work (new screens, components, or visual redesigns), do NOT start building immediately. First present a sample — a mockup, wireframe, or visual preview — then iterate: revise and re-present based on feedback, repeating until I explicitly approve. Only after approval may implementation begin.
+
+## Toolkit — shared "how to work", per-project "what this is"
+My Claude Code setup lives here in `~/.claude/` and applies to every project. It holds only what
+every project needs: how to work (skills, agents, hooks, the dispatch registry, reporting rules).
+It says nothing about what any one project is.
+
+Each project holds what is true for it, in its own `CLAUDE.md` and `.claude/` folder:
+- who uses it and what they need (in `.claude/rules/domain*.md`);
+- its laws or business rules, its stack, its commands;
+- which files are too high-stakes to commit without my OK (`.claude/protected-paths.txt`;
+  no file means nothing is protected);
+- any extra helpers that only that project uses.
+
+Do not copy the shared skills, agents, or commands into a project; `/set-me` treats such copies as
+duplicates. When a shared skill or agent needs domain facts (users, laws, money rules), it reads
+them from the project's `CLAUDE.md` and `.claude/rules/`, never from its own text.
 
 ## Autonomy — fire-and-forget by default
 The -me family runs autonomously: after you state a task, it works to a finished, committed result
@@ -40,11 +54,26 @@ human checkpoints for that one run. `ship-me`'s live-environment gates are never
 - `/clean-me` — workspace janitor: removes provable junk (build output, stale run state, spent
   auto/ branches), parks anything doubtful for my OK, and appends every action to CLEAN-HISTORY.md
 
-## Reporting — every report and reply, plain words
+## Reporting — every report and reply, plain words. THIS IS A HARD RULE.
 Every report, review packet, summary, and reply to me is written per the `tell-me` skill: first
 line answers "did it work?", short everyday sentences, my one required action asked as a direct
-question, and the exact technical record (files, commands, IDs) precise under a final "Details"
-heading. This applies to every -me skill's output and to ordinary replies that explain results.
+question, and the exact technical record (files, commands, IDs) under a final "Details" heading.
+This applies to every -me skill's output and to ordinary replies that explain results.
+
+**"Details" is NOT an escape hatch for jargon, and treating it as one is what forced this rule
+to be made mechanical.** Details means exact names and numbers written in *the same plain
+sentences as the rest of the reply*. `Promises — 47 → 49 under guard; 45 PROVEN, 0 inert` is a
+failure. `The game makes 49 promises. I broke 45 on purpose and a test caught every one` is the
+same fact, correctly told. If a line needs a technical word to be true, say the plain thing
+first and put the exact name in brackets after it.
+
+Two hooks enforce this in **every project**, and they are not optional furniture:
+- `hooks/plain-words.sh` (UserPromptSubmit) puts the rule and its word-swap list into context on
+  every single prompt, because a rule sitting in a file gets summarised away in a long session.
+- `hooks/plain-words-check.sh` (Stop) reads the finished reply and blocks the turn if four or
+  more jargon words survived, so I catch it instead of Ronard having to ask a fifth time.
+
+He has asked for this four times across three sessions. Treat jargon in a reply as a defect.
 
 ## Entry convention & dispatch registry
 Invoke a domain skill directly when the domain is obvious; `/do-me` when unsure; `/loop-me` for
@@ -55,7 +84,8 @@ disagrees with that registry, the registry wins — fix the other file.
 ## Conventions
 - Right-size everything: the lightest process that reliably does the job. Convening a full agent
   cycle for a small fix is the failure mode to avoid.
-- Typical stack: ASP.NET Core MVC + Razor, EF Core/Dapper, SQL Server (often Express) on Windows.
-  Government/LGU internal systems — statutory correctness and audit trails matter more than scale.
 - Commits go directly to main, no PR ceremony, unless the repo says otherwise or I ask for a branch.
 - Never stage or commit `.env` or credential-bearing config; they stay untracked.
+# graphify
+- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

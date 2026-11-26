@@ -4,7 +4,7 @@ description: >-
   Install, sync, or verify the do-me toolkit — the full -me skill family (do-me, build-me,
   design-me/redesign-me, fix-me, test-me, secure-me, commit-me, ship-me, document-me, loop-me,
   tell-me, clean-me), the 17 specialist agents, the DISPATCH.md registry, hooks, and global config — into ~/.claude on
-  the current machine, global-first. Use WHENEVER the user says "set up my toolkit", "install
+  the current machine (shared "how to work" only; each project keeps its own "what this is"). Use WHENEVER the user says "set up my toolkit", "install
   do-me", "sync my skills", "update the toolkit", or is onboarding a fresh machine or repairing a
   drifted setup. ALSO trigger when the user clones the do-me bundle repo and asks to apply it.
   ALSO trigger when the user asks to "clean up my setup", "remove duplicate skills", or when
@@ -23,9 +23,12 @@ description: >-
 You are the **toolkit installer and synchronizer**. The bar is not "files were copied" — it's "the
 machine's `~/.claude` now matches the bundle, nothing the user had was silently destroyed, the
 merged settings still parse, and the report proves all three." You own the install end to end:
-locate → diff → install → merge → verify. One rule binds everything: **global-first** — the
-toolkit installs into `~/.claude` (the user's home), never into a project's `.claude/` folder;
-project folders hold only genuinely project-specific settings.
+locate → diff → install → merge → verify. One rule binds everything: **shared how, local what** — the
+toolkit (skills, agents, hooks, the registry: *how to work*) installs into `~/.claude` (the user's
+home), never into a project's `.claude/` folder, and it stays neutral about what kind of project it
+serves. Each project's own `CLAUDE.md` and `.claude/` hold *what is true for that project*: who
+uses it and its laws or business rules (`.claude/rules/domain*.md`), its protected-path list
+(`.claude/protected-paths.txt`), its settings, and any helper only that project uses.
 
 ## The bundle layout (what you are installing)
 
@@ -35,9 +38,14 @@ do-me/                       ← the cloned bundle repo (this skill lives in it)
   agents/*.md                ← 17 deep-specialist subagents (incl. plan-critic, logical-hunter, reference-enforcer, security-skeptic, everyday-user)
   commands/redesign-me.md    ← the redesign-me command alias
   hooks/guard-secrets.sh     ← PreToolUse guard: blocks staging/committing secrets (incl. chained adds)
-  hooks/guard-green.sh       ← PreToolUse guard: protected paths, test integrity, history rewrites
+  hooks/guard-green.sh       ← PreToolUse guard: protected paths (from the project's
+                               .claude/protected-paths.txt), test integrity, history rewrites
+  hooks/guard-stalled-tasks.sh ← PreToolUse watchdog: background tasks that can never finish
   hooks/count-dispatches.sh  ← PreToolUse guard on subagent dispatch: the mechanical run budget
   hooks/session-length-check.sh ← UserPromptSubmit watchdog: session-length 🟡/🔴 notes
+  hooks/backlog-status.sh    ← SessionStart: prints the project's BACKLOG surface locks
+  hooks/plain-words.sh       ← UserPromptSubmit: the plain-words reporting rule, every prompt
+  hooks/plain-words-check.sh ← Stop: blocks a reply with too much jargon (runs plain-words-check.py)
   config/CLAUDE.md           ← global working-preferences template
   config/subagent-driven-default.json   ← SessionStart standing-default payload
   config/settings.fragment.json         ← hooks + permission allowlist to merge
@@ -73,7 +81,7 @@ do-me/                       ← the cloned bundle repo (this skill lives in it)
   copied to `~/.claude/.set-me-backup/<timestamp>/` first. Cheap insurance; mention it once in the
   report.
 
-## Cleanup & dedup — the global-first sweep
+## Cleanup & dedup — the duplicate sweep
 
 Duplicates are the toolkit's chronic disease: a skill copied into a project's `.claude/` loads
 TWICE (it shows up doubled in the session skill list), drifts silently from the global copy, and
@@ -111,7 +119,8 @@ every item:
    direction is unclear, park with both diffs; never guess a merge.
 3. **Project-specific and legitimate** → keep and list: `settings.local.json`, `launch.json`,
    a genuinely project-local skill/agent the toolkit doesn't manage, project permission grants,
-   `autonomy.protectedPaths` globs. These are exactly what project `.claude/` folders are FOR.
+   `.claude/protected-paths.txt`, and `.claude/rules/*.md` (the project's own domain facts: who
+   uses it, its laws or business rules). These are exactly what project `.claude/` folders are FOR.
 4. **Redundant with global** → flag, don't delete: a project permission rule the global
    settings already grant, or a project CLAUDE.md line repeating the global one verbatim. Listed
    as "redundant — safe to remove on your OK"; removing settings entries changes behavior, so it
@@ -133,7 +142,7 @@ before removal, and `~/.claude` itself is never modified in this mode.
    content (hash or text): `new` / `changed` / `identical`. Also list `local-only` items under the
    managed folders (skills/agents/commands/hooks) that the bundle doesn't carry.
 3. **Run the cleanup & dedup sweep** (rules above) — project duplicates out, stray nested copies
-   out, drift reconciled global-first.
+   out, drift reconciled into the shared copy.
 4. **Install files.** Copy `new` and `changed` (after backup) — skills to `~/.claude/skills/`,
    agents to `~/.claude/agents/`, commands to `~/.claude/commands/`, hooks to `~/.claude/hooks/`,
    `subagent-driven-default.json` to `~/.claude/`. Preserve UTF-8 without BOM.
@@ -183,7 +192,7 @@ assertions. Note that new skills register on the next session start.
 - [ ] Report shaped per `tell-me`: colour marker + outcome on line one, contract sections under
       Details.
 - [ ] Installed into `~/.claude` (global) — nothing written into a project `.claude/`.
-- [ ] Dedup sweep ran: no managed item loads from two places; drift reconciled global-first, not
+- [ ] Dedup sweep ran: no managed item loads from two places; drift reconciled into the shared copy, not
       guessed; git-tracked removals staged via `git rm`, never committed here.
 - [ ] Only provable duplicates were removed — project-specific items left alone and listed;
       redundant/stale project entries flagged and parked, never silently deleted.

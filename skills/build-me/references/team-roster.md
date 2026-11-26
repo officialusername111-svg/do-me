@@ -8,8 +8,8 @@ to match your repo if they differ):
 
 - **TL — team-leader** *(you, the orchestrator)*: scopes the concern, writes/owns the plan and status
   board, runs the review gate, integrates results, decides done, escalates blockers.
-- **BA — business-analyst**: requirements, user stories, **acceptance criteria**, and business /
-  statutory rules (LGU fee schedules, assessment formulas, ordinance/RA compliance, audit-trail
+- **BA — business-analyst**: requirements, user stories, **acceptance criteria**, and business
+  rules (fee schedules, formulas, compliance with any laws the project's rules name, audit-trail
   obligations).
 - **SA — system-analyst**: technical feasibility, data model, the **interface contract** (DTOs / view
   models, action signatures, schema and migration shape), integration points, and concurrency/transaction

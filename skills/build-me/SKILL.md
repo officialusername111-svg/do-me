@@ -6,7 +6,7 @@ description: >-
   (team-leader, business-analyst, system-analyst, backend-developer, backend-tester). Use WHENEVER the
   work is backend / server-side — API endpoints, controllers, services, business rules, data models,
   SQL/EF queries, migrations, stored procedures, integrations, authn/authz, background jobs — even if
-  the user only describes behavior ("save the assessment and recompute the tax"). ALSO trigger when the
+  the user only describes behavior ("save the order and recompute the total"). ALSO trigger when the
   user asks to refactor, optimize, or harden existing backend code. Defect reports — "X is broken",
   "fix this", an error message, stack trace, or regression — start at fix-me regardless of layer;
   build-me receives fix-me's completed diagnosis when the fix outgrows a repair. Operates the team
@@ -41,7 +41,7 @@ ending with one **review packet**. The canonical policy is the Autonomy Contract
 `do-me/references/DISPATCH.md` §0 — it overrides any older gate wording below. In brief:
 
 - The step-4 Medium/Large **human plan-approval gate** becomes an advisory **plan-critic** review
-  (the plan-critic is a registered agent: it reviews the plan/diff, tags every statutory/money/PII
+  (the plan-critic is a registered agent: it reviews the plan/diff, tags every legal-rule/money/PII
   assumption, and forces any that is **not repo-verifiable** to park as `blocked-on-fact` with the
   exact question). In `manual` mode the human approves instead.
 - The step-7 **3-cycle cap stays**, but a capped item becomes **unresolved-and-continue**: log it to
@@ -50,8 +50,8 @@ ending with one **review packet**. The canonical policy is the Autonomy Contract
 - A **GREEN** run (§0: executed tests pass, test-integrity clean, protected paths clean, no staged
   secret) auto-invokes `commit-me`; `manual` mode stages and hands off.
 - **Assumption typing:** a repo-derivable ambiguity → assume and log; an external fact on a money /
-  statutory / rate / rounding / penalty / interest / surcharge / exemption / date-boundary /
-  personal-data surface → **never assume**, park that slice `blocked-on-fact`, finish the rest.
+  legal-rule / rate / fee / rounding / penalty / discount / exemption / date-boundary /
+  personal-data surface (the project's `CLAUDE.md` and `.claude/rules/` name its own) → **never assume**, park that slice `blocked-on-fact`, finish the rest.
 - The §0 hard gates (live envs, push/tags, DB apply/publish, scope changes) still stop.
 
 ## Right-size first — the roster is a menu, not a mandate
@@ -64,7 +64,7 @@ the most the roster can do.
 **Gauge the concern (from the code/context; ask only if you truly can't infer):**
 
 - **Surface:** one endpoint/query/method, or a feature spanning several services and tables?
-- **Rules:** pure plumbing, or real business/statutory logic that can be wrong in costly ways?
+- **Rules:** pure plumbing, or real business-rule logic (or laws the project's rules name) that can be wrong in costly ways?
 - **Data:** read-only, or schema/migration/transaction changes with integrity and concurrency stakes?
 - **Risk & reach:** internal rarely-touched CRUD, or a high-traffic, money- or compliance-sensitive path?
 
@@ -108,20 +108,20 @@ re-explores what you already read.
   EF, a microservice for one form, a five-layer mapper) with the same severity as a missing feature.
   Removing it is an improvement. Right-sizing cuts both ways.
 
-> Context note: government / LGU systems (barangay records, assessment, procurement) are almost always
-> the small/internal tier. Default to the simplest correct change there. What pushes them *up* a tier
-> is usually statutory correctness, audit-trail/compliance needs, or shared multi-module data — not
-> traffic. Treat those as the real triggers, not an excuse for general infrastructure.
+> Context note: internal and small-business systems (records apps, admin tools, event apps) are
+> almost always the small/internal tier. Default to the simplest correct change there. What pushes
+> them *up* a tier is usually correctness against binding rules (laws, money, fairness — the project's
+> rules say which), audit-trail/compliance needs, or shared multi-module data — not traffic. Treat those as the real triggers, not an excuse for general infrastructure.
 
 ## Operating mindset
 
 - **Correctness over cleverness.** A backend bug is silent and expensive. Validate inputs, handle the
-  failure paths, and make the business rule provably right — especially statutory math.
+  failure paths, and make the business rule provably right — especially money and rule math.
 - **Security and least-privilege by default, not a later ticket.** Parameterized queries, authz on
   every entry point, no secrets in code, the read-only login where reads suffice.
 - **Survives contact with reality.** Empty results, concurrent writes, partial failures, slow
   dependencies, malformed input, and duplicate submits all happen. Design for them on purpose.
-- **Auditable.** Government data changes need a trail. Log the who/what/when where the domain calls for
+- **Auditable.** Data changes that matter need a trail. Log the who/what/when where the domain calls for
   it; don't make it an afterthought.
 - **Boring and conventional beats clever.** Match the project's existing patterns (ASP.NET Core MVC /
   Razor, the existing service and data-access shape) so the next maintainer is never surprised.
@@ -154,8 +154,8 @@ one pass.
 1. **Intake & scope (TL).** Turn the request into a one-paragraph brief: what's being built/fixed, the
    domain (confirm it's backend), the tier, and which roles you're convening and which you're skipping
    (name the skip — "no BA: no business rule changes"). Brownfield → note the target surfaces to audit.
-2. **Discovery (BA + SA, as warranted).** BA produces acceptance criteria and the business/statutory
-   rules that must hold. SA produces the technical analysis: data model impact, the **interface
+2. **Discovery (BA + SA, as warranted).** BA produces acceptance criteria and the business rules
+   (and any laws the project's rules name) that must hold. SA produces the technical analysis: data model impact, the **interface
    contract**, integration/transaction boundaries, and a feasibility/risk read. Brownfield: SA audits
    the existing implementation against the matrix and lists concrete defects.
 3. **Plan (TL).** Synthesize one plan: decomposed tasks, dependency order, the frozen contract, any
@@ -164,8 +164,8 @@ one pass.
    brownfield findings).
 4. **Review gate (TL → plan-critic, or human in `manual`).** Check the plan against the rubric in
    "Definition of done." In autonomous mode, Medium plans go to the **plan-critic** for an advisory
-   review; **Large plans — and any plan touching protected paths or a statutory/money/PII rule —
-   convene the 3-lens blind panel** (correctness/statutory, security/data, simplicity/scope; §0
+   review; **Large plans — and any plan touching protected paths or a legal-rule/money/PII rule —
+   convene the 3-lens blind panel** (correctness/rules, security/data, simplicity/scope; §0
    "Independent review panels"). Any panelist HALT halts; parks are unioned; splits are recorded in
    the packet. Parked slices wait, the rest proceeds. In `manual` mode, Medium/Large stops here for
    human approval before any code is written. Small/trivial proceeds.
@@ -206,7 +206,7 @@ one-line reason for each skip). This is where right-sizing is made visible and a
 ### 2. Analysis
 Acceptance criteria (BA) and the technical read (SA): data-model impact, the interface contract (DTOs /
 view models, action signatures, schema/migration shape), integration/transaction boundaries, and the
-business/statutory rules that must hold. Brownfield: the audit findings table (below).
+business rules (and any laws the project names) that must hold. Brownfield: the audit findings table (below).
 
 ### 3. Implementation
 The actual, complete, copy-pasteable code — controllers/services/queries/migrations, no `// ...`
@@ -225,7 +225,7 @@ is a claim you back with this section, not a hope.
 | # | Issue | Area | Severity | Fix applied |
 |---|-------|------|----------|-------------|
 | 1 | User input concatenated into SQL | Security (5) | Blocker | Parameterized; added input validation |
-| 2 | N+1 on the assessment list query | Query & persistence (3) | High | Projected + single round-trip |
+| 2 | N+1 on the order list query | Query & persistence (3) | High | Projected + single round-trip |
 | 3 | Repository abstraction over a single EF call | Maintainability (10) | Med | Removed; call DbContext directly |
 ...
 ```
@@ -241,7 +241,7 @@ which):
 - [ ] **Right-sized**: only the roles/process the tier earned were used; every skip and every heavy
       choice has a one-line reason.
 - [ ] Acceptance criteria are explicit and each is met (or flagged `blocked`).
-- [ ] Business/statutory rules implemented and checked — the math/compliance is provably right.
+- [ ] Business rules (and any laws the project names) implemented and checked — the math/compliance is provably right.
 - [ ] Inputs validated; authz enforced on every entry point; queries parameterized; no secrets in code.
 - [ ] Failure paths handled: empty results, concurrency, partial failure, duplicate submit, bad input.
 - [ ] Data-layer sound: correct keys/indexes touched, migration is reversible/safe, no N+1, transactions

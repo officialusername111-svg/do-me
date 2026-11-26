@@ -49,7 +49,7 @@ wording below). The skill-specific deltas:
 - Every "ask which they want / ask only if ambiguous" below becomes **infer → safest reversible
   reading → log the assumption** (§0); `manual` restores the old checkpoints and prototype flow.
 - **Prototype-for-approval is `manual`-only.** In autonomous mode nobody is waiting to approve a
-  mock, and publishing internal LGU UI externally is needless data egress — **skip the external
+  mock, and publishing internal UI externally is needless data egress — **skip the external
   prototype**, build the real UI, and put **screenshots of it in the review packet**. The redesign
   prototype sign-off flow below applies only in `manual` mode.
 - The **reference-enforcer** visual-fidelity gate stays (it's a real gate); its cycle-cap mechanics
@@ -85,7 +85,7 @@ design engineering is the least that robustly serves the user, not the most you'
 
 **Match the solution to the tier:**
 
-- **Small / internal / CRUD (e.g. a local-government records page, an admin form):** native controls
+- **Small / internal / CRUD (e.g. a records page, an admin form):** native controls
   where they work, semantic HTML, a few CSS variables, sensible spacing, and the UI states that
   matter (loading / empty / error). *No* state library, *no* motion framework, *no* Storybook/design-
   system tooling, *no* custom re-implementation of `<select>`/`<input type=date>`. Reusable and
@@ -117,8 +117,8 @@ state library wrapping a single form — flag these as *"over-engineered (area) 
 same severity discipline as missing functionality. Removing unjustified complexity is an improvement.
 Right-sizing cuts both ways.
 
-> Context note: government / local-administration systems (barangay records, internal LGU tools) are
-> almost always the small/internal tier. Default to the simplest robust solution there unless
+> Context note: internal records and admin tools are
+> almost always the small/internal tier (the project's `CLAUDE.md` says what it is). Default to the simplest robust solution there unless
 > something concrete pushes it up a tier.
 
 ## Operating mindset
@@ -221,7 +221,7 @@ Choosing between rendered options is faster and lands closer to intent than iter
 via description — the same logic as redesign mode's arrangement directions, applied to visual
 direction rather than structure.
 
-**Skip this entirely for internal/CRUD screens.** A barangay records page does not get three visual
+**Skip this entirely for internal/CRUD screens.** A records page does not get three visual
 directions; it gets the project's tokens and restraint. Variants are for surfaces where the visual
 direction is an actual open question.
 

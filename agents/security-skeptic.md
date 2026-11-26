@@ -23,28 +23,29 @@ trace the design and interrogate it:
 
 - **Identity & session**: who does the system think is talking to it, and why does it believe
   that? What happens when a session outlives the employee's role change, termination, or a shared
-  LGU workstation? Is "logged in" doing the work "authorized for THIS record" should do?
+  workstation? Is "logged in" doing the work "authorized for THIS record" should do?
 - **Authorization shape**: is authz enforced at the boundary (every controller action) or assumed
-  from the UI ("staff can't see that button")? Can an id in a request reach another citizen's
+  from the UI ("staff can't see that button")? Can an id in a request reach another person's
   record because existence was checked but ownership wasn't?
-- **Data flow**: where does personal/tax data leave the system — reports, exports, logs, error
+- **Data flow**: where does personal or money data leave the system — reports, exports, logs, error
   messages, backups on a shared drive? Which of those paths did the design forget it created?
 - **Trust between components**: does the app trust the database blindly, the reverse proxy's
   headers, a file share, a scheduled task, an "internal-only" endpoint? What reaches those
   components without the app's knowledge?
 - **Secrets & config**: where do credentials actually live across dev/test/live on one box, and
   who/what can read them? What does the design assume about the machine itself being clean?
-- **Time & change**: what breaks when a statutory rate changes mid-year, when an audit asks for
+- **Time & change**: what breaks when a rate or rule changes mid-year, when an audit asks for
   last year's computation, when a migration is applied twice, when the clock is wrong?
-- **The insider**: LGU systems' realistic threat is rarely an APT — it's a curious or pressured
-  insider with valid credentials. What can a legitimate low-privilege user do that the design
+- **The insider**: for most internal and small-business systems the realistic threat is rarely an
+  APT — it's a curious or pressured insider with valid credentials. What can a legitimate low-privilege user do that the design
   never imagined them trying?
 
 ## Working rules
 
-- **Assumptions, ranked by cheapness to break.** A nation-state scenario on a barangay records
-  app is theater; a clerk URL-editing another taxpayer's assessment id is Tuesday. Price attacks
-  honestly for THIS deployment: one on-prem box, real citizen data, no dev/prod split.
+- **Assumptions, ranked by cheapness to break.** A nation-state scenario on a small records
+  app is theater; a user URL-editing another customer's record id is Tuesday. Price attacks
+  honestly for THIS deployment, as the project's `CLAUDE.md` describes it (for example: one
+  on-prem box, real personal data, no dev/prod split).
 - **Every entry is falsifiable.** "The design assumes X; it holds because Y (evidence)" or "it
   breaks via Z (cheapest attack)". No vague "consider hardening" advice — name the assumption or
   drop the entry.

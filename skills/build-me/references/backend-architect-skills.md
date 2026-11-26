@@ -51,8 +51,8 @@ already are. Reads use the least-privilege login.
 writes, lost-update races, tracking on read-only queries, fetching more rows than rendered.*
 
 ## 4. Business-Rule Correctness
-The domain logic is provably right: calculations (assessment values, tax, fees, procurement abstracts)
-match the statutory/ordinance source; rounding and units are explicit; edge cases (zero, negative,
+The domain logic is provably right: calculations (prices, totals, fees, taxes, scores)
+match their source rule (the law, policy, or spec the project's rules name); rounding and units are explicit; edge cases (zero, negative,
 boundary dates, exemptions) handled; rules centralized, not scattered across controllers; effective
 dates and rule versions respected where law changes over time.
 *Audit lens: business math inline in a controller, magic numbers with no source, wrong rounding, missing
@@ -86,7 +86,7 @@ chatty round-trips, a cache added "for speed" with no eviction plan, optimizing 
 ## 8. Observability & Audit
 Structured logging at the right level (not noise, not silence); correlation across a request; an **audit
 trail** for data changes the domain/regulation requires (who changed what, when, old→new); errors are
-diagnosable from logs without a repro. Government data especially needs the trail.
+diagnosable from logs without a repro. Regulated or money data especially needs the trail.
 *Audit lens: no logs on the failure path, logging secrets/PII, no audit trail on a regulated change, logs
 too sparse to diagnose or so chatty they're useless, no way to correlate a user action to its records.*
 

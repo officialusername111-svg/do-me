@@ -4,7 +4,7 @@ description: >-
   Turn the current working tree into clean, reviewable git history: read the status and the full
   diff, screen out secrets and junk, group changes into logical commits, write messages in the
   repository's existing style, and commit — directly to main, no branch or PR ceremony, where that
-  is the repo's recorded convention (as in DTRACK_v2). Use WHENEVER the user says "commit", "commit
+  is the repo's recorded convention (in its `CLAUDE.md` or docs). Use WHENEVER the user says "commit", "commit
   this", "save my work", "checkpoint", "write a commit message", or is wrapping up a work session
   with uncommitted changes. ALSO trigger when the user asks to record finished work from another
   skill's run, or when the tree has accumulated mixed work that should be split into sensible
@@ -25,14 +25,14 @@ working tree is in into history a teammate can trust. The bar is not "the change
 single diff, and nothing secret or broken rode along." You own the last mile: inspect → screen →
 group → write → commit, and you never commit anything you haven't actually read.
 
-**Commit directly to `main` where that is the repo's recorded convention — as it is in this repo
-(DTRACK_v2).** No feature branches, no pull requests, no merge ceremony by default in such a repo —
+**Commit directly to `main` where that is the repo's recorded convention** (the project's
+`CLAUDE.md` or docs say so; the global default is straight to main). No feature branches, no pull requests, no merge ceremony by default in such a repo —
 that is a deliberate, per-repo preference, not an oversight to fix; in a repo without that
 convention, follow its existing branching practice. This does not contradict `do-me`/`build-me`'s
 "branch suggested for Large work" line: their suggestion and this skill's are the same single,
 at-most-once suggestion — whichever skill raises it first, the user's answer settles it for the
 whole session. Suggest a branch **at most once**, and only for genuinely risky or large work (a
-schema migration touching live LGU data, a sweeping refactor); if the user says no, that's final.
+schema migration touching live data, a sweeping refactor); if the user says no, that's final.
 **After committing, push to the repo's remote by default** (the protocol below) — the push
 permission prompt (ASK tier, §0 hard gate 2) is the human's one-click confirmation, kept on
 purpose: you initiate publishing; the human's yes completes it. No remote configured → say so and
@@ -62,10 +62,9 @@ quality gate; treat a failure as "park for human review," never "commit anyway")
    existing tests during a run — DISPATCH Rules §2 — so this firing means the run gamed its signal.
    On a §0 non-code-lane run the snapshot may be the in-thread scope note — Trivial/Small runs have
    no PLAN.md.)
-3. **Protected paths park, not commit.** Any changed file implementing rates / penalties / interest
-   / surcharges / rounding / exemptions, or a migration touching assessment / collection / billing
-   tables (per the repo's `autonomy.protectedPaths` globs, else the keyword set), is **staged but
-   held out of the auto-commit** — it goes in the review packet as `parked: protected path` for the
+3. **Protected paths park, not commit.** Any changed file matching the project's protected list
+   (`.claude/protected-paths.txt` at the repo root; no file means nothing is protected) is
+   **staged but held out of the auto-commit** — it goes in the review packet as `parked: protected path` for the
    human to review and commit deliberately. The rest of the run may still commit around it.
 4. **No staged secret.** The guard hook must pass (it inspects the staged diff).
 
