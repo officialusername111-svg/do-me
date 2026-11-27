@@ -33,7 +33,8 @@ it visually) and decide what it is, because a sketch and a hi-fi mockup make dif
   it closely" from the user is law; record which tier you applied and why in the report.
 
 **Screenshot the real thing.** Run the app (`dotnet run` or the port in `launchSettings.json`) and
-capture the built surface with Playwright if the repo has it, else gstack if installed — at the
+capture the built surface with Playwright (installed computer-wide; `ui-check.cjs --widths <w>` or a
+short script per `~/.claude/skills/test-me/references/playwright.md`), gstack only if it won't launch — at the
 viewport the reference implies (a desktop mockup ≈ 1280px, a phone frame ≈ 375px; say which you
 chose). Screenshots are your evidence and your successor's context: save them next to your report.
 Only if no browser tool exists may you fall back to reading the rendered markup and CSS — and then

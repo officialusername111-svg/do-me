@@ -69,7 +69,7 @@ evidenced flows are already observed behavior; re-driving them "to see for yours
 duplicate browser session this rule exists to kill. **Traced is the default evidence level, and
 for improvements it is also the ceiling**: improvements only ever park as proposals for the human
 to judge, so browser-reproducing one buys nothing — a clean file:line trace with
-expected-coherent vs observed-actual is finished evidence. Open a browser (Playwright or gstack,
+expected-coherent vs observed-actual is finished evidence. Open a browser (Playwright, installed computer-wide per `~/.claude/skills/test-me/references/playwright.md`,
 reusing the tester's session and seeded data) **only** to reproduce a suspected **defect** on a
 path the tester did not exercise — defects are the one class that can auto-develop in-run, and
 only that lane earns the reproduction cost. Where running isn't feasible, trace end to end and

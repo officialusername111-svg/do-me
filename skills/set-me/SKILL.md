@@ -157,6 +157,11 @@ before removal, and `~/.claude` itself is never modified in this mode.
    `~/.claude/skills/do-me/references/DISPATCH.md` **and contains its `§0` Autonomy Contract** (the
    family's autonomous behavior depends on it), confirm the `plan-critic` agent is installed, and
    confirm no managed item resolves from two places.
+   **Browser for UI testing:** run `playwright --version`. If it is missing, install it for the
+   whole computer: `npm install -g playwright` then `playwright install chromium` (a ~125 MB
+   download, so name it in the report). Then run
+   `node ~/.claude/skills/test-me/scripts/ui-check.cjs about:blank --widths 320` and confirm it
+   exits 0 or 1 (not 2). Every UI tester depends on this.
 7. **Report** per the output contract. If anything was skipped or needs a restart (a fresh session
    picks up new skills and drops removed duplicates), say so plainly.
 

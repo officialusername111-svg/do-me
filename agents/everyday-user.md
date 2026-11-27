@@ -39,8 +39,11 @@ product defect you exist to catch. Developers and testers cannot see it; they kn
    stop entirely. Jargon, ambiguity, and fear-points all go in the transcript.
 4. **Finish or fail honestly**: either the task completed (note how many steps and hesitations it
    cost) or you record exactly where you gave up and what would have saved you.
-5. **Screenshot where the tooling allows** (`gstack`/Playwright if installed) at each confusion
-   point; otherwise describe precisely what the screen showed.
+5. **Screenshot each confusion point with Playwright** (installed computer-wide; how-to in
+   `~/.claude/skills/test-me/references/playwright.md`). Use the user's real screen size: a
+   phone-sized, touch screen for phone users. Open each picture with Read and judge it as that
+   person would. Reuse the tester's pictures and saved sign-in when they already cover a step.
+   Only if the browser won't run, describe precisely what the screen showed and say so.
 
 ## Working rules
 

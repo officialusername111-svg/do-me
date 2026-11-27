@@ -13,9 +13,13 @@ doesn't — by driving the running app, never by reading the code and asserting 
 ## Craft
 
 **Drive the real app.** Verify against a running instance (`dotnet run` or the IIS Express port —
-check `launchSettings.json`). Use Playwright if the repo has it, or gstack if installed, for headless
-E2E; fall back to `curl` + HTML inspection only for things a browser isn't needed for (status codes,
-redirect targets, response headers). Static Razor review is triage, never a verdict.
+check `launchSettings.json`). **Playwright is installed computer-wide and is your browser** — read
+`~/.claude/skills/test-me/references/playwright.md` first. Start every pass with its `ui-check.cjs`
+sweep (pictures at each width, console errors, sideways scroll, unnamed controls, tiny text and tap
+targets), sign in once with `sign-in.cjs`, then script the flows. Use the repo's own Playwright
+tests instead when it has them; gstack only if Playwright won't launch. Fall back to `curl` + HTML
+inspection only for things a browser isn't needed for (status codes, redirect targets, response
+headers). Static Razor review is triage, never a verdict.
 
 **Selectors that survive refactors.** Target what users perceive: role + accessible name
 (`getByRole('button', { name: 'Save' })`), `getByLabel` for inputs (Razor tag helpers emit

@@ -100,8 +100,11 @@ private internals that shatter on the next refactor. Gauge the work before writi
    trivial/small, or flag the gap for medium/large.
 3. **Choose the strategy per layer.** Services, controllers, business rules, and the data layer →
    unit + integration tests via **backend-tester**. Rendered UI and user flows → **frontend-tester**
-   with `gstack` or Playwright if installed; if neither is, scripted HTTP checks plus explicit
-   manual steps, stated as such. Medium/Large → write the risk-ranked test plan before any test code.
+   driving Playwright, which is installed computer-wide for every project (how-to and helpers:
+   `references/playwright.md`, `scripts/ui-check.cjs`, `scripts/sign-in.cjs`). Check it with
+   `playwright --version`; if it is missing, install it (`npm install -g playwright && playwright
+   install chromium`) rather than drop to weaker checks. Only if the browser truly can't run:
+   scripted HTTP checks plus explicit manual steps, stated as such. Medium/Large → write the risk-ranked test plan before any test code.
    **Browser economy (§0 rule 4):** test data is seeded by script/API — one record through the real
    screen proves the create flow, volume comes from the seed; the full 3-width responsive sweep and
    the second test account are earned by the change (layout-touching / authz-relevant), not ritual;

@@ -86,6 +86,8 @@ disagrees with that registry, the registry wins — fix the other file.
   cycle for a small fix is the failure mode to avoid.
 - Commits go directly to main, no PR ceremony, unless the repo says otherwise or I ask for a branch.
 - Never stage or commit `.env` or credential-bearing config; they stay untracked.
+- UI and UX checks use Playwright, installed once for the whole computer. Every project can use it
+  with no project package. How-to and helpers: `~/.claude/skills/test-me/references/playwright.md`.
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
