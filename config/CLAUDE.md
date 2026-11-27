@@ -3,6 +3,13 @@
 ## UI development — sample-and-approve gate
 For any UI work (new screens, components, or visual redesigns), do NOT start building immediately. First present a sample — a mockup, wireframe, or visual preview — then iterate: revise and re-present based on feedback, repeating until I explicitly approve. Only after approval may implementation begin.
 
+**Small changes skip the sample.** A tweak to a screen that already exists (wording, a color, a
+size or spacing, one button or field moved, shown or hidden, alignment fixed; one or two screens,
+no new layout) is built straight away. Afterwards, show me the result: a screenshot of the changed
+screen from the running app, before and after when possible. New screens, new components, new
+layouts or flows, redesigns, and changes across many screens still get a sample first. When unsure,
+treat it as big. The `unslop-ui.sh` hook repeats this on every UI message.
+
 ## Toolkit — shared "how to work", per-project "what this is"
 My Claude Code setup lives here in `~/.claude/` and applies to every project. It holds only what
 every project needs: how to work (skills, agents, hooks, the dispatch registry, reporting rules).

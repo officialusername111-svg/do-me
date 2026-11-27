@@ -8,6 +8,12 @@
 # This fires fresh on each prompt, but only when the prompt names UI work, so
 # non-UI turns stay quiet. Modelled on plain-words.sh. Added 27 Nov 2026.
 #
+# SMALL CHANGES SKIP THE SAMPLE (added 27 Nov 2026, Ronard: "minor modification
+# does not need a mockup ... directly implemented and show the result after").
+# The note below tells Claude to sort each UI ask into small or big. Small is
+# built straight away and shown afterwards with a screenshot. Big still gets a
+# sample and waits for the OK. When unsure, it counts as big.
+#
 # How it matches: it reads only the "prompt" field of the hook input (not the
 # folder path or session id, which can hold words like "design"), lowercases
 # it, and looks for whole UI words. No jq on this machine, so grep and sed.
@@ -26,7 +32,7 @@ ui_words='ui|ux|screens?|pages?|buttons?|layouts?|designs?|designed|designing|re
 
 if printf '%s' "$prompt" | grep -Eiq "(^|[^a-z0-9_-])(${ui_words})([^a-z0-9_-]|$)"; then
   cat <<'JSON'
-{"suppressOutput": true, "hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "UI REMINDER - USE THE UNSLOP SKILL.\n\nThis message looks like UI work. For any sample, build, review or redesign of a screen, use the unslop skill (~/.claude/skills/unslop/SKILL.md): list the signs of AI-looking design and wording, write its short direction, then fix in its passes (spacing, color, icons, copy, type, layout, details, visuals, motion) and run its checklist.\n\nThe project still wins where it differs: its own colors, fonts and brand stay, and the sample-before-build rule still applies (show the sample, wait for the owner's OK). If the message is not really about UI, ignore this note."}}
+{"suppressOutput": true, "hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "UI REMINDER - USE THE UNSLOP SKILL.\n\nThis message looks like UI work. For any sample, build, review or redesign of a screen, use the unslop skill (~/.claude/skills/unslop/SKILL.md): list the signs of AI-looking design and wording, write its short direction, then fix in its passes (spacing, color, icons, copy, type, layout, details, visuals, motion) and run its checklist.\n\nSMALL OR BIG? Decide this first.\n- SMALL change: build it straight away, with no sample. Then show the result: a screenshot of the changed screen from the running app (before and after when you can), plus one line on what changed. Small means a tweak to a screen that already exists: wording, a color, a size or spacing, one button or field moved, shown or hidden, or alignment fixed. It touches one or two screens and adds no new layout. For a small change, skip unslop's 'set the direction and stop' step, but still run its checklist on what you touched.\n- BIG change: show a sample first and wait for the owner's OK. Big means a new screen or component, a new layout or flow, a redesign, or changes across many screens.\n- Unsure? Treat it as big.\n\nThe project's own colors, fonts and brand always stay. If the message is not really about UI, ignore this note."}}
 JSON
 fi
 exit 0
