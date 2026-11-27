@@ -22,3 +22,5 @@ Use the **`design-me` skill's Redesign mode** and follow its process exactly:
 6. Provide an **old → new map** so the change is reviewable and nothing was dropped.
 
 If I already named a direction, build that one — but still inventory first and map old→new.
+
+Use the **`unslop`** skill on the new arrangement too: its signs list, passes and checklist.

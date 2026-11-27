@@ -332,6 +332,11 @@ If any box can't be checked, either fix it or explicitly flag it as a known limi
 
 ## Pairs well with
 
+**Always use `unslop`** (`~/.claude/skills/unslop/SKILL.md`) on every sample, build, audit and
+redesign: run its list of AI-looking signs, write its short direction, and apply its passes and
+checklist. The project's own colors, fonts and brand win where they differ, and the sample still
+waits for the owner's OK.
+
 Companion-skill guidance (ux-ui-pro-max, emil-design-eng, taste-skill, impeccable, artifact
 tooling and when NOT to use it) lives in `references/pairings.md` — read it when the surface is
 visual-led, a polish pass is wanted, or a prototype/artifact is in play.

@@ -54,6 +54,10 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/hooks/plain-words.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/unslop-ui.sh\""
           }
         ]
       }

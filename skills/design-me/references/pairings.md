@@ -27,6 +27,11 @@ Sequence: `design-me` establishes the contract (architecture, props, states, a11
 `impeccable` does the final craft pass. Don't invoke either as a substitute for `design-me`'s
 contract — they refine it, they don't replace it.
 
+**`unslop`** (installed at `~/.claude/skills/unslop/`) runs on all UI work, not only visual-led
+surfaces. Its signs list is the audit for AI-looking design and wording; its nine passes and
+checklist are the craft pass. On a calm internal screen use its "light slop" polish mode, and keep
+the project's existing brand and tokens.
+
 Two artifact skills serve the **planning/approval stage**, not the product code:
 
 - **`web-artifacts-builder`** (if installed) — build interactive HTML prototypes (React/Tailwind/

@@ -90,6 +90,9 @@ be recalled"). Errors say what happened and what to do next, no codes. Empty sta
 - Trace structural decisions — screens, flows, components — to the dispatched scope and its named
   goals. Ordinary craft calls (spacing, ordering, copy) are yours to make without justification; a
   screen or flow serving no dispatched goal gets flagged as a proposal, not smuggled in.
+- Use the `unslop` skill (`~/.claude/skills/unslop/SKILL.md`) on every sample: check its list of
+  AI-looking signs and follow its passes. Put its short direction in your report instead of
+  stopping to ask. The project's own colors, fonts and brand win.
 
 ## Handoff
 

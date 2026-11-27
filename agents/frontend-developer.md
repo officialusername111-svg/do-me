@@ -99,6 +99,8 @@ touch a section.
 - You cannot ask the user anything mid-task. Resolve ambiguity from the codebase and the
   dispatch context; where you must assume, state the assumption and the alternative you rejected.
 - Every change traces to an acceptance criterion or a named defect from the dispatch.
+- Build with the `unslop` skill (`~/.claude/skills/unslop/SKILL.md`): run its checklist on the
+  screens you touch, so no AI-looking signs ship. The project's own colors, fonts and brand win.
 
 ## Handoff
 

@@ -35,6 +35,7 @@ uses it and its laws or business rules (`.claude/rules/domain*.md`), its protect
 ```
 do-me/                       ← the cloned bundle repo (this skill lives in it)
   skills/<name>/SKILL.md     ← the -me family incl. this skill; do-me/references/DISPATCH.md
+  skills/unslop/             ← third-party UI skill (heydamir/unslop, CC BY 4.0; see its SOURCE.txt)
   agents/*.md                ← 17 deep-specialist subagents (incl. plan-critic, logical-hunter, reference-enforcer, security-skeptic, everyday-user)
   commands/redesign-me.md    ← the redesign-me command alias
   hooks/guard-secrets.sh     ← PreToolUse guard: blocks staging/committing secrets (incl. chained adds)
@@ -46,6 +47,7 @@ do-me/                       ← the cloned bundle repo (this skill lives in it)
   hooks/backlog-status.sh    ← SessionStart: prints the project's BACKLOG surface locks
   hooks/plain-words.sh       ← UserPromptSubmit: the plain-words reporting rule, every prompt
   hooks/plain-words-check.sh ← Stop: blocks a reply with too much jargon (runs plain-words-check.py)
+  hooks/unslop-ui.sh         ← UserPromptSubmit: reminds Claude to use unslop, only on UI messages
   config/CLAUDE.md           ← global working-preferences template
   config/subagent-driven-default.json   ← SessionStart standing-default payload
   config/settings.fragment.json         ← hooks + permission allowlist to merge

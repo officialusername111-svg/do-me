@@ -1,0 +1,3 @@
+Copied from https://github.com/heydamir/unslop (folder skills/unslop), commit 620163eedb3529d9cd23a3994ed8d287d06f760d, on 2026-11-27.
+Author: Damir Sokolovsky (@heydamir). License: CC BY 4.0 (see LICENSE). Not changed.
+To update: copy the newer skills/unslop folder over this one, then copy it into the do-me bundle too.

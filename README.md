@@ -101,6 +101,13 @@ DISPATCH.md.
 - `hooks/plain-words.sh` (UserPromptSubmit) and `hooks/plain-words-check.sh` +
   `plain-words-check.py` (Stop) — put the plain-words reporting rule in context on every prompt,
   and block a reply that still carries too much jargon.
+- `hooks/unslop-ui.sh` (UserPromptSubmit) — when a message is about UI (screen, page, button,
+  layout, design, mockup, CSS, color, font and so on), reminds Claude to use the bundled `unslop`
+  skill. Silent on every other message.
+- `skills/unslop/` — third-party skill by Damir Sokolovsky
+  ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0), copied unchanged. It strips
+  AI-looking design and wording out of UI work. design-me, redesign-me, ux-ui-designer and
+  frontend-developer all name it.
 - `config/settings.fragment.json` — the hook wiring + the ALLOW/ASK permission tiers.
 - `config/CLAUDE.md` — global working preferences (shared-how / local-what rule, entry convention, reporting).
 - `config/subagent-driven-default.json` — SessionStart standing default for subagent-driven
