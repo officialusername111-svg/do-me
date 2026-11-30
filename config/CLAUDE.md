@@ -95,6 +95,26 @@ disagrees with that registry, the registry wins — fix the other file.
 - Never stage or commit `.env` or credential-bearing config; they stay untracked.
 - UI and UX checks use Playwright, installed once for the whole computer. Every project can use it
   with no project package. How-to and helpers: `~/.claude/skills/test-me/references/playwright.md`.
+
+## Commands — write them so the allow list can match them
+Every permission pop-up stops the work until I click, and the same pop-ups kept coming back.
+Most came from commands written in a way no allow rule can match. So, in every project:
+- One command per tool call. Do not chain with `;`, `&&` or `||`. A chained line needs every
+  piece on the allow list, so one unlisted piece makes the whole line ask.
+- Write folder paths out in full. No nicknames for paths (`T=...`, `D=...`, `$p=...`, then `$D`).
+  Claude cannot tell where a nickname points, so it can only offer "Allow once".
+- No `cd ...;` or `Set-Location ...;` in front of a command. Use full paths instead.
+- Prefer the built-in Read, Grep, Glob, Edit and Write tools over `cat`, `grep`, `find`, `sed`,
+  `Get-Content`, `Select-String` or scripts that rewrite files.
+- Scratch files go in the session's scratchpad folder. Never write into `~/.claude/` during
+  project work: Claude's own folder always asks.
+- Screenshots meant to be kept go straight into the project (for example `ui-evidence/` or
+  `docs/manual/img/`), saved by the Playwright helpers (`ui-check.cjs --out <folder>`, or
+  `page.screenshot({ path: '<project file>' })`). Never copy the built-in browser's pictures out of
+  `~/.claude/projects/.../tool-results/`: that folder always asks.
+- If a pop-up will clearly come back again, tell me the exact allow rule that would cover it,
+  so I can add it once instead of clicking every time.
+
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
