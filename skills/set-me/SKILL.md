@@ -46,7 +46,7 @@ do-me/                       ← the cloned bundle repo (this skill lives in it)
   hooks/session-length-check.sh ← UserPromptSubmit watchdog: session-length 🟡/🔴 notes
   hooks/backlog-status.sh    ← SessionStart: prints the project's BACKLOG surface locks
   hooks/plain-words.sh       ← UserPromptSubmit: the plain-words reporting rule, every prompt
-  hooks/plain-words-check.sh ← Stop: blocks a reply with too much jargon (runs plain-words-check.py)
+  hooks/plain-words-check.sh ← Stop: strict; blocks a reply with even one unexplained technical word (runs plain-words-check.py)
   hooks/unslop-ui.sh         ← UserPromptSubmit: reminds Claude to use unslop, only on UI messages
   config/CLAUDE.md           ← global working-preferences template
   config/subagent-driven-default.json   ← SessionStart standing-default payload

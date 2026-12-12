@@ -74,13 +74,22 @@ failure. `The game makes 49 promises. I broke 45 on purpose and a test caught ev
 same fact, correctly told. If a line needs a technical word to be true, say the plain thing
 first and put the exact name in brackets after it.
 
-Two hooks enforce this in **every project**, and they are not optional furniture:
-- `hooks/plain-words.sh` (UserPromptSubmit) puts the rule and its word-swap list into context on
-  every single prompt, because a rule sitting in a file gets summarised away in a long session.
-- `hooks/plain-words-check.sh` (Stop) reads the finished reply and blocks the turn if four or
-  more jargon words survived, so I catch it instead of Ronard having to ask a fifth time.
+**Explain every technical term.** Say the plain thing first, then put the technical word in
+brackets after it: "a saved change (commit)", "sent it to GitHub (push)". If the plain words are
+enough, leave the technical word out. Exact file names and commands go in backticks.
 
-He has asked for this four times across three sessions. Treat jargon in a reply as a defect.
+Two hooks enforce this in **every project**, and they are not optional furniture:
+- `hooks/plain-words.sh` (UserPromptSubmit) puts the rule, the word-swap list and a list of plain
+  words for common technical terms into context on every single prompt, because a rule sitting in
+  a file gets summarised away in a long session.
+- `hooks/plain-words-check.sh` (Stop, runs `plain-words-check.py`) reads the finished reply and
+  sends it back for a rewrite if it finds **even one** technical word outside brackets or
+  backticks, any word from the swap list, or a sentence longer than 35 words. Strict since
+  13 Dec 2026 ("This is strictly enforceable"). After 3 rewrites in a row it lets the reply through
+  with a visible note, so it can never trap a session in a loop. Its word lists are at the top of
+  the `.py` file; test a reply with `python plain-words-check.py --text <file>`.
+
+He has asked for this many times across sessions. Treat jargon in a reply as a defect.
 
 ## Entry convention & dispatch registry
 Invoke a domain skill directly when the domain is obvious; `/do-me` when unsure; `/loop-me` for

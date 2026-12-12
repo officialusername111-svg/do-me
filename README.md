@@ -100,7 +100,9 @@ DISPATCH.md.
 - `hooks/guard-stalled-tasks.sh` — PreToolUse watchdog for background tasks that can never finish.
 - `hooks/plain-words.sh` (UserPromptSubmit) and `hooks/plain-words-check.sh` +
   `plain-words-check.py` (Stop) — put the plain-words reporting rule in context on every prompt,
-  and block a reply that still carries too much jargon.
+  and send a reply back for a rewrite if it has even one technical word that is not explained in
+  plain words first (strict since 13 Dec 2026; at most 3 rewrites in a row, then it lets the reply
+  through with a note).
 - `hooks/unslop-ui.sh` (UserPromptSubmit) — when a message is about UI (screen, page, button,
   layout, design, mockup, CSS, color, font and so on), reminds Claude to use the bundled `unslop`
   skill. Silent on every other message.
